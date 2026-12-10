@@ -1,0 +1,534 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Discrepancies, business rules and acceptance criteria · Regulatory Data School</title>
+<meta name="claude:search" content="An interactive online course on regulatory data in banking, in four modules with a capstone case and a final assessment: the regulatory framework and its players, the deposit guarantee scheme, definition of default, collateral, party, rating and obligor data, FINREP, AnaCredit and loan tapes, synthetic data testing and traceability. Learners predict answers, sort items, use simulators and earn a certificate of completion. Duolingo-style e-learning course.">
+<meta name="description" content="A free interactive course on regulatory data in banking by Elizabeth Cecilia.">
+<style>@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+:root{
+  --teal:#1cb0a0;--teal-d:#128a7d;--blue:#1c8fe0;--blue-d:#1470b3;--gold:#ffc23d;--gold-d:#d99a00;
+  --red:#ff5a5f;--red-d:#d63c41;--purple:#9b6bff;--purple-d:#7547d6;--green:#4cc417;--green-d:#3a9a10;
+  --bg:#f6f8fb;--card:#ffffff;--ink:#1f2a37;--muted:#5d6b7a;--line:#e3e8ef;--soft:#eef3f8;
+  --shadow:0 2px 0 var(--line);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#10161d;--card:#18212b;--ink:#e8eef5;--muted:#9fb0c2;--line:#2b3846;--soft:#1f2a36;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,-apple-system,Segoe UI,sans-serif;font-size:17px;line-height:1.55}
+a{color:var(--blue)}
+.wrap{max-width:820px;margin:0 auto;padding:0 18px 60px}
+/* header */
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--line)}
+.top-in{max-width:820px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:12px}
+.top .home{font-weight:900;text-decoration:none;color:var(--teal-d);white-space:nowrap;font-size:15px}
+.pbar{flex:1;height:14px;background:var(--soft);border-radius:99px;overflow:hidden;min-width:60px}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--green));border-radius:99px;transition:width .5s}
+.chip{font-weight:800;font-size:15px;white-space:nowrap}
+.chip.fire{color:#ff8a00}.chip.xp{color:var(--gold-d)}
+.gbtn{font:inherit;font-weight:800;font-size:14px;border:2px solid var(--line);border-bottom-width:4px;background:var(--card);color:var(--ink);border-radius:12px;padding:5px 10px;cursor:pointer}
+/* hero */
+.hero{padding:26px 0 6px}
+.eyebrow{font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:13px;color:var(--purple-d)}
+h1{font-size:34px;line-height:1.15;margin:6px 0 10px;font-weight:900}
+h2{font-size:23px;margin:4px 0 10px;font-weight:900}
+h3{font-size:18px;margin:14px 0 6px;font-weight:800}
+.byline{color:var(--muted);font-size:15px;margin:6px 0 0}
+.intro{display:flex;gap:14px;align-items:flex-end;margin:18px 0 6px}
+.intro .mascot{width:86px;height:86px;flex:none}
+.bubble{position:relative;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 16px;font-weight:600}
+.bubble:before{content:"";position:absolute;left:-10px;bottom:18px;border:8px solid transparent;border-right-color:var(--line)}
+/* goals */
+.goals{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 18px;margin:16px 0}
+.goals ul{margin:4px 0;padding-left:20px}
+/* unit cards */
+.unit{background:var(--card);border:2px solid var(--line);border-bottom-width:5px;border-radius:20px;padding:18px 20px;margin:20px 0}
+.tag{display:inline-block;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;color:#fff;border-radius:8px;padding:3px 9px;margin-bottom:8px}
+.t-teal{background:var(--teal)}.t-blue{background:var(--blue)}.t-gold{background:var(--gold-d)}.t-red{background:var(--red)}.t-purple{background:var(--purple)}.t-green{background:var(--green-d)}
+.unit p{margin:8px 0}
+.note{background:var(--soft);border-radius:12px;padding:10px 14px;font-size:15px;color:var(--muted);margin-top:10px}
+.case{border-left:5px solid var(--gold);background:var(--soft);border-radius:10px;padding:10px 14px;margin:10px 0;font-size:16px}
+.case b{color:var(--gold-d)}
+/* buttons */
+.opts{display:grid;gap:10px;margin:12px 0}
+.opt,.btn{font:inherit;font-weight:700;text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line);border-bottom-width:5px;border-radius:14px;padding:11px 14px;cursor:pointer;transition:transform .05s}
+.opt:hover:not(:disabled),.btn:hover:not(:disabled){border-color:var(--blue)}
+.opt:active:not(:disabled),.btn:active:not(:disabled){transform:translateY(3px);border-bottom-width:2px}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--green);background:color-mix(in srgb,var(--green) 14%,var(--card))}
+.opt.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--card))}
+.opt.missed{outline:3px dashed var(--green);outline-offset:2px}
+.btn.primary,.big-btn{background:var(--green);border-color:var(--green-d);color:#fff;text-align:center}
+.btn.primary:disabled{background:var(--line);border-color:var(--line);color:var(--muted);cursor:default}
+.big-btn{display:inline-block;font-weight:900;font-size:18px;text-decoration:none;border:2px solid var(--green-d);border-bottom-width:5px;border-radius:16px;padding:12px 26px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+/* verdict */
+.verdict{display:flex;gap:12px;align-items:flex-start;margin-top:12px;border-radius:14px;padding:12px 14px;font-weight:600}
+.verdict svg{width:48px;height:48px;flex:none}
+.verdict.ok{background:color-mix(in srgb,var(--green) 15%,var(--card));border:2px solid var(--green)}
+.verdict.no{background:color-mix(in srgb,var(--red) 10%,var(--card));border:2px solid var(--red)}
+.verdict.info{background:var(--soft);border:2px solid var(--line)}
+.verdict b.h{display:block;font-weight:900;font-size:17px}
+/* sort */
+.sitem{border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0}
+.sitem .lbl{font-weight:700;margin-bottom:6px}
+.sitem .bk{display:flex;flex-wrap:wrap;gap:6px}
+.bkb{font:inherit;font-size:14px;font-weight:800;border:2px solid var(--line);border-bottom-width:4px;background:var(--soft);color:var(--ink);border-radius:10px;padding:5px 10px;cursor:pointer}
+.bkb[aria-pressed=true]{background:var(--blue);border-color:var(--blue-d);color:#fff}
+.sitem.ok{border-color:var(--green)}.sitem.bad{border-color:var(--red)}
+.sitem .fix{font-size:14px;color:var(--muted);margin-top:6px}
+/* order */
+.oitem{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:12px;padding:8px 10px;margin:6px 0;background:var(--card)}
+.oitem .n{font-weight:900;color:var(--purple-d);width:22px}
+.oitem .tx{flex:1;font-weight:700}
+.oitem button{font:inherit;border:2px solid var(--line);background:var(--soft);color:var(--ink);border-radius:8px;width:34px;height:32px;cursor:pointer;font-weight:900}
+.oitem.ok{border-color:var(--green)}.oitem.bad{border-color:var(--red)}
+/* explore */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:10px;margin:12px 0}
+.tile{font:inherit;text-align:left;border:2px solid var(--line);border-bottom-width:5px;border-radius:14px;padding:10px 12px;background:var(--card);color:var(--ink);cursor:pointer}
+.tile .ic{font-size:24px;display:block}
+.tile b{display:block;font-weight:900}
+.tile small{color:var(--muted);font-weight:600}
+.tile[aria-pressed=true]{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 10%,var(--card))}
+.tile.seen:after{content:"✓";float:right;color:var(--teal-d);font-weight:900;margin-top:-44px}
+.detail{background:var(--soft);border-radius:14px;padding:12px 16px;min-height:52px}
+.detail ul{margin:6px 0;padding-left:20px}
+/* hops (trace) */
+.hop{border:2px solid var(--line);border-radius:14px;padding:10px 14px;margin:8px 0;display:none}
+.hop.show{display:block;animation:pop .3s}
+.hop .ctl{font-size:14px;color:var(--teal-d);font-weight:800;margin-top:4px}
+@keyframes pop{from{transform:scale(.97);opacity:0}to{transform:none;opacity:1}}
+/* sims */
+.sim{display:grid;gap:12px;margin:12px 0}
+.ctrl{display:grid;gap:4px}
+.ctrl label{font-weight:800;font-size:15px}
+.ctrl input[type=range]{width:100%;accent-color:var(--blue)}
+.ctrl input[type=number],.ctrl select{font:inherit;font-weight:700;padding:7px 10px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);max-width:100%}
+.ctrl input[type=number]{width:200px}
+.lights{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:8px}
+.sim,.unit{min-width:0}.tbw{overflow-x:auto}
+.light{border:2px solid var(--line);border-radius:12px;padding:8px 10px;font-size:14px;font-weight:700}
+.light .v{font-size:19px;font-weight:900;display:block}
+.light.on{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--card))}
+.light.off{border-color:var(--green);background:color-mix(in srgb,var(--green) 10%,var(--card))}
+.status{font-size:20px;font-weight:900;border-radius:14px;padding:10px 14px;text-align:center}
+.status.perf{background:color-mix(in srgb,var(--green) 18%,var(--card));color:var(--green-d)}
+.status.pd{background:color-mix(in srgb,var(--gold) 25%,var(--card));color:var(--gold-d)}
+.status.def{background:color-mix(in srgb,var(--red) 18%,var(--card));color:var(--red-d)}
+.counter{height:16px;background:var(--soft);border-radius:99px;overflow:hidden;position:relative}
+.counter i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.counter .m90{position:absolute;top:-3px;bottom:-3px;width:3px;background:var(--red)}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0}
+table.t th,table.t td{border-bottom:2px solid var(--line);padding:7px 8px;text-align:left}
+table.t th{font-weight:900;color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+table.t td.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:800}
+/* say */
+.sayrow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.saytab{font:inherit;font-weight:800;font-size:14px;border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;background:var(--card);color:var(--ink);padding:6px 12px;cursor:pointer}
+.saytab[aria-selected=true]{background:var(--purple);border-color:var(--purple-d);color:#fff}
+.sayline{font-size:18px;font-weight:700;background:var(--soft);border-left:5px solid var(--purple);border-radius:10px;padding:12px 16px}
+.sayline small{display:block;color:var(--muted);font-weight:600;font-size:14px;margin-top:6px}
+/* recap */
+.recap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px}
+.rc{border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-weight:600;font-size:15px}
+.rc b{display:block;color:var(--teal-d);font-weight:900}
+/* glossary terms */
+.term{font:inherit;color:inherit;background:none;border:none;padding:0;border-bottom:2px dotted var(--blue);cursor:help;font-weight:inherit}
+.pop{position:fixed;z-index:60;max-width:320px;background:var(--card);border:2px solid var(--blue);border-radius:14px;padding:10px 14px;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.pop b{display:block;font-weight:900;color:var(--blue-d)}
+.pop .deeper{display:block;margin-top:4px;color:var(--muted);font-size:13px;font-weight:700}
+dialog.gl{border:2px solid var(--line);border-radius:20px;max-width:640px;width:92vw;background:var(--card);color:var(--ink);padding:0}
+dialog.gl::backdrop{background:rgba(10,20,30,.5)}
+.gl-h{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:2px solid var(--line);position:sticky;top:0;background:var(--card)}
+.gl-h input{flex:1;font:inherit;padding:7px 10px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.gl-b{padding:6px 18px 18px;max-height:65vh;overflow:auto}
+.gl-b dt{font-weight:900;margin-top:10px;color:var(--blue-d)}
+.gl-b dd{margin:2px 0 0 0;font-size:15px}
+/* finish */
+.finish{text-align:center;display:none}
+.finish.show{display:block;animation:pop .4s}
+.finish .mascot{width:110px;height:110px}
+.stats{display:flex;gap:10px;justify-content:center;margin:14px 0;flex-wrap:wrap}
+.ds{border:2px solid var(--line);border-radius:14px;padding:8px 16px;min-width:96px}
+.ds .k{font-size:12px;font-weight:900;text-transform:uppercase;color:var(--muted)}
+.ds .v{font-size:24px;font-weight:900}
+.ds.xp .v{color:var(--gold-d)}.ds.acc .v{color:var(--blue)}.ds.fire .v{color:#ff8a00}
+.navrow{display:flex;justify-content:space-between;gap:10px;margin-top:28px;flex-wrap:wrap}
+.navrow a{font-weight:800;text-decoration:none}
+footer{margin-top:36px;padding-top:16px;border-top:2px solid var(--line);color:var(--muted);font-size:14px}
+canvas.conf{position:fixed;inset:0;pointer-events:none;z-index:80}
+/* index */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 8px}
+.fchip{font:inherit;font-weight:800;font-size:14px;border:2px solid var(--line);border-bottom-width:4px;border-radius:99px;background:var(--card);color:var(--ink);padding:5px 14px;cursor:pointer}
+.fchip[aria-pressed=true]{background:var(--teal);border-color:var(--teal-d);color:#fff}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:10px}
+.lcard{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:2px solid var(--line);border-bottom-width:5px;border-radius:18px;padding:14px 16px;position:relative}
+.lcard:hover{border-color:var(--teal)}
+.lcard .num{font-weight:900;color:var(--purple-d);font-size:14px}
+.lcard h3{margin:2px 0 4px}
+.lcard p{margin:0;color:var(--muted);font-size:15px}
+.lcard .done{position:absolute;top:12px;right:14px;font-weight:900;color:var(--green-d);display:none}
+.lcard.isdone .done{display:block}
+.lcard .star{color:var(--gold-d);font-weight:900;font-size:13px}
+.cont{margin:16px 0}
+.banner{background:linear-gradient(135deg,var(--teal),var(--blue));color:#fff;border-radius:20px;padding:16px 20px;font-weight:700}
+.banner b{font-weight:900}
+@media (max-width:560px){
+  body{font-size:16px}h1{font-size:27px}
+  .chip .lbl,.top .hl{display:none}
+  .top-in{gap:9px}
+  .intro .mascot{width:64px;height:64px}
+  .unit{padding:14px 14px}
+  .verdict svg{width:36px;height:36px}
+}
+@media print{.top,.gbtn,canvas.conf{display:none}.unit{break-inside:avoid}}
+
+/* course landing + certificate */
+.sec{margin:28px 0 8px}.sec h2{margin-bottom:6px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px}
+.box{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px}
+.box ul{margin:6px 0;padding-left:20px}
+.modh{display:flex;align-items:baseline;gap:10px;margin:26px 0 4px;flex-wrap:wrap}
+.modh h2{margin:0}.modh span{color:var(--muted);font-weight:700;font-size:15px}
+.lcard .mins{color:var(--muted);font-size:13px;font-weight:700;margin-top:6px}
+#certBox{display:none;margin-top:14px;text-align:left}
+#certBox .pass,#certBox .fail{display:none}
+.cert{display:none;margin-top:16px;border:6px double var(--teal);border-radius:20px;padding:28px 24px;text-align:center;background:var(--card)}
+.cert .k{font-size:13px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--purple-d)}
+.cert .cn{font-size:32px;font-weight:900;margin:10px 0}
+.cert .ct{font-size:20px;font-weight:800;color:var(--teal-d)}
+.cert .sig{margin-top:18px;color:var(--muted);font-weight:700}
+.cert .mascot{width:70px;height:70px}
+@media print{body.printcert *{visibility:hidden}body.printcert .cert,body.printcert .cert *{visibility:visible}body.printcert .cert{position:absolute;left:0;top:0;width:100%;display:block}}
+</style></head><body>
+<header class="top"><div class="top-in">
+<a class="home" href="index.html">🧶<span class="hl"> Reg Data School</span></a>
+<div class="pbar" aria-hidden="true"><i></i></div>
+<span class="chip fire" title="Day streak">🔥 <span id="hdrFire">0</span></span>
+<span class="chip xp" title="Total XP">⚡ <span id="hdrXP">0</span><span class="lbl"> XP</span></span>
+<button class="gbtn" id="glBtn" type="button">📖<span class="hl"> Glossary</span></button>
+</div></header>
+<main class="wrap">
+<div class="hero"><div class="eyebrow">Module 4 · Testing and delivery · Lesson 11 of 14 · about 12 min</div>
+<h1>Discrepancies, business rules and acceptance criteria</h1><p class="byline">From ‘the numbers differ’ to a ranked backlog · with <b>Elizabeth Cecilia</b></p></div>
+<div class="intro"><span id="mIntro"></span><div class="bubble">When source and report disagree, the job is not to make them agree. It’s to find out why, at which grain, and who owns the fix.</div></div>
+<div class="goals"><b>Learning objectives. By the end you can:</b><ul><li>Run a discrepancy analysis between source and report</li><li>Write business rules and acceptance criteria that can be tested</li><li>Classify data quality issues and use Power BI as evidence</li></ul></div>
+<div id="units"></div>
+<section class="unit finish" id="finish" aria-live="polite"><span id="mFin"></span><h2>Lesson complete!</h2>
+<div class="stats"><div class="ds xp"><div class="k">XP</div><div class="v" id="fX">0</div></div>
+<div class="ds acc"><div class="k">Accuracy</div><div class="v" id="fA">0%</div></div>
+<div class="ds fire"><div class="k">Streak</div><div class="v" id="fF">0</div></div></div>
+<a class="big-btn" href="12-working-across-programmes.html">Next: Working across programmes</a></section>
+<div class="navrow"><a href="10-synthetic-testing-test-plan.html">← 10. Synthetic data testing and the DoD test plan</a><a href="index.html">Course home</a><a href="12-working-across-programmes.html">12. Working across programmes →</a></div>
+<footer>A course by <b>Elizabeth Cecilia</b> · Regulatory Data School · Facts and dates checked 10 December 2026. The bank is generic and Molenaar Bouw B.V. is fictional.<br>Educational material, not legal or regulatory advice. Always check the current EBA, ECB and DNB texts.</footer>
+</main>
+<dialog class="gl" id="gl" aria-label="Glossary"><div class="gl-h"><b>📖 Glossary</b>
+<input type="search" placeholder="Search terms" aria-label="Search glossary"><button class="gbtn x" type="button">Close</button></div>
+<div class="gl-b"><dl></dl></div></dialog>
+<script type="application/json" id="lesson-data">{"id": "11", "units": [{"type": "order", "tag": "Method", "color": "gold", "title": "A discrepancy analysis, step by step", "items": ["State the difference: which report, which attribute, how much, how many records", "Check scope and grain: same population, same level, same date?", "Drill down to example records on both sides", "Trace each example through the lineage to where it diverges", "Classify it: legitimate difference, data quality issue, logic defect or requirement gap", "Raise it with the owner, with evidence and a proposed fix"], "why": "Example records are the fastest way to move a discussion from opinions to facts."}, {"type": "sort", "tag": "Classify", "color": "blue", "title": "Which data quality dimension fails?", "buckets": ["Completeness", "Validity", "Uniqueness", "Consistency", "Timeliness", "Accuracy"], "items": [["4% of legal entities have no LEI", 0], ["Valuation date 1900-01-01", 1], ["Molenaar exists twice with two party IDs", 2], ["Default flag differs between the risk and finance systems", 3], ["Warehouse valuation from 2019", 4], ["A bank classed as a non-financial corporation", 5]], "why": "Naming the dimension tells you which kind of check to write: a missing-value check, a format check, a duplicate check, a cross-system comparison, a date-age check, or a check against an external source."}, {"type": "mcq", "tag": "Write it well", "color": "purple", "title": "Which is a testable acceptance criterion?", "options": ["The default data should be correct and complete", "Given a non-retail obligor with any facility in default on the reference date, when the default product is published, then every facility of that obligor carries default flag Y with the same default date", "Default must follow the EBA guidelines", "The reporting team must be happy with the output"], "answer": 1, "why": "Given / When / Then with concrete conditions can be turned straight into a synthetic test case. The other options are wishes."}, {"type": "sort", "tag": "Rule or criterion?", "color": "blue", "title": "Business rule or acceptance criterion?", "buckets": ["Business rule", "Acceptance criterion"], "items": [["NCV = market value × (1 − haircut) − prior-ranking claims, floored at 0", 0], ["Given shared collateral, when NCV is allocated, then the sum of allocated NCV ≤ NCV of the item", 1], ["A defaulted non-retail obligor carries the default rating grade", 0], ["Given the March release, when F 18 is produced, then the non-performing population equals the defaulted list, or each difference has a reason code", 1]], "why": "Rules describe how the data must behave. Criteria describe how you’ll prove that a delivery meets the rules. You need both."}, {"type": "explore", "tag": "Power BI", "color": "teal", "title": "Power BI as a testing tool", "hint": "Not essential, but here’s how it earns its place.", "tiles": [{"icon": "📊", "title": "Profile", "sub": "Know the data", "body": "Distributions, blanks and outliers per attribute: LTV above 200%, valuation dates in 1900, ratings without dates."}, {"icon": "⚖️", "title": "Compare", "sub": "Source vs report", "body": "Join the expected results from synthetic cases to the actual output and show pass/fail per test case."}, {"icon": "🔍", "title": "Drill down", "sub": "To example records", "body": "From ‘F 18 differs by €4.2m’ to the 12 obligors behind it in three clicks. That’s what you take to the working session."}, {"icon": "📈", "title": "Track", "sub": "Progress and defects", "body": "Test progress, open defects per programme and gap status for the working group."}]}, {"type": "say", "tag": "Plain words, across the table", "color": "purple", "situation": "A source system team says, ‘our data is correct, the report is wrong’.", "lines": [["Source team", "You may well be right. Here are 12 example records: let’s trace one together and see where the numbers part ways."], ["Data team", "It’s a grain difference: per account against per obligor. Can we agree the roll-up rule and put it in the business rules?"], ["Programme", "This one is a requirement gap, not a defect. I’ll put it on the backlog with an impact estimate."], ["Reporting team", "Three of the five breaks are explained scope differences. Two need fixes, and the owners are named."]]}, {"type": "recap", "tag": "Recap", "color": "green", "title": "Thread ends to remember", "cards": [["Examples beat opinions", "Drill to records."], ["Classify", "Legitimate, quality, logic, gap."], ["Given / When / Then", "Criteria you can test."], ["Power BI", "Profile, compare, drill, track."]]}], "assessment": false}</script>
+<script type="application/json" id="glossary-data">{"Data product": {"def": "A dataset run like a product: it has a named owner, agreed definitions, a quality standard, known consumers and documented lineage. Definition of Default, Collateral Data and Customer & Party Data are three of them.", "deeper": "Lesson 2: Roles, data products and scope"}, "DoD": {"full": "Definition of Default", "def": "The prudential rule for when an obligor counts as defaulted: material amounts more than 90 days past due, or unlikely to pay. Set in CRR Article 178 and detailed in the EBA guidelines.", "deeper": "Lesson 5: Definition of Default: the rules"}, "CRR": {"full": "Capital Requirements Regulation", "def": "Regulation (EU) No 575/2013, the EU rulebook for bank capital. CRR3 (Regulation (EU) 2024/1623) is the Basel III completion update."}, "CRR3": {"full": "CRR3", "def": "Regulation (EU) 2024/1623, the amendment that completes Basel III in the EU. Among other things it told the EBA to review the default guidelines."}, "EBA": {"full": "European Banking Authority", "def": "The EU agency that writes technical standards and guidelines for banks, including the reporting ITS behind FINREP and COREP."}, "ECB": {"full": "European Central Bank", "def": "Runs AnaCredit and other statistical collections, and supervises significant banks through the SSM."}, "DNB": {"full": "De Nederlandsche Bank", "def": "The Dutch central bank. It collects AnaCredit and supervisory reports from Dutch banks."}, "UTP": {"full": "Unlikeliness to pay", "def": "The second route into default: the bank judges the obligor unlikely to pay in full without realising collateral, whatever the days past due. Indicators include bankruptcy, a sale of the credit at a material loss and forbearance with a material loss.", "deeper": "Lesson 5: Definition of Default: the rules"}, "DPD": {"full": "Days past due", "def": "How long a payment has been overdue. For default purposes the clock only counts while the past-due amount is material."}, "Materiality threshold": {"def": "The two tests a past-due amount must both fail before the default counter runs: an absolute limit (€100 retail, €500 non-retail at ECB-supervised banks) and a relative limit (1% of on-balance exposure).", "deeper": "Lesson 5: Definition of Default: the rules"}, "Probation": {"def": "The cure period after default before an obligor can go back to non-defaulted status. At least three months, and one year for forborne exposures.", "deeper": "Lesson 5: Definition of Default: the rules"}, "Forbearance": {"def": "A concession to a borrower in financial difficulty, such as a payment holiday or a lower rate. The amended EBA guidelines refer to forbearance where they used to say ‘distressed restructuring’."}, "NPV loss": {"full": "Net present value loss", "def": "How much a restructuring reduces the value of what the borrower owes. If it is more than 1%, the obligor is in default. The EBA kept the 1% in its 2026 review."}, "NPE": {"full": "Non-performing exposure", "def": "A FINREP concept from CRR Article 47a: defaulted, impaired or more than 90 days past due. Close to default, but not always identical.", "deeper": "Lesson 7: Default downstream: provisions, write-offs, FINREP"}, "Stage 3": {"full": "IFRS 9 Stage 3", "def": "The accounting bucket for credit-impaired assets, with lifetime expected credit losses. Most banks align it with default, and they document any differences."}, "Obligor": {"def": "The borrower whose default status is being assessed. For non-retail, default is judged per obligor, so all of its facilities go into default together."}, "Contagion": {"def": "When one facility’s default pulls other exposures into default: all exposures of a non-retail obligor, and sometimes joint or connected borrowers."}, "LEI": {"full": "Legal Entity Identifier", "def": "A 20-character global ID for legal entities (ISO 17442). It is the best key to join party data across reports."}, "KvK number": {"full": "Kamer van Koophandel number", "def": "The Dutch Chamber of Commerce registration number. In the Netherlands it is a common national identifier for companies."}, "RIAD": {"full": "Register of Institutions and Affiliates Data", "def": "The ECB’s register of counterparties. AnaCredit counterparty reference data feeds it and is matched against it."}, "NACE": {"def": "The EU classification of economic activities, for example F41 Construction of buildings. It is reported for counterparties in AnaCredit and FINREP."}, "Institutional sector": {"def": "The ESA 2010 sector of a counterparty, such as non-financial corporation, household or credit institution. FINREP and AnaCredit break exposures down by it."}, "GCC": {"full": "Group of connected clients", "def": "Clients linked by control or economic dependence so that one’s trouble hits the others. COREP large exposures adds up exposures to the whole group.", "deeper": "Lesson 3: Customer & Party Data: consuming it well"}, "Golden source": {"def": "The one system everyone agrees is the master for a data element. Other systems copy from it and never overwrite it."}, "Protection": {"def": "Anything that secures a credit: physical collateral like property, financial collateral like cash or securities, or a guarantee. AnaCredit calls it ‘protection received’.", "deeper": "Lesson 6: Collateral: NCV, LTV and the consumption view"}, "LTV": {"full": "Loan-to-value", "def": "Exposure divided by the value of the collateral. 80% LTV means the loan is 80% of the property value."}, "Haircut": {"def": "A percentage cut to a collateral value to allow for price falls, forced-sale discounts or currency risk."}, "CRM": {"full": "Credit risk mitigation", "def": "The COREP rules for how eligible collateral and guarantees lower capital requirements. Not all collateral is eligible."}, "Carrying amount": {"def": "The balance-sheet value of a loan after impairment. FINREP F 13 caps the collateral shown against a loan at this amount."}, "AnaCredit": {"full": "Analytical Credit Datasets", "def": "The ECB’s loan-by-loan data collection (Regulation ECB/2016/867) on credits to legal entities, for debtors with commitments of €25,000 or more. Dutch banks report it to DNB.", "deeper": "Lesson 8: AnaCredit and loan tapes"}, "IReF": {"full": "Integrated Reporting Framework", "def": "The ECB plan to merge AnaCredit, BSI, MIR and SHS into one statistical framework. The pilot is planned from April 2030 and Stage 1 reporting from April 2031.", "deeper": "Lesson 8: AnaCredit and loan tapes"}, "FINREP": {"full": "Financial reporting", "def": "EBA supervisory templates for financial information, such as balance sheet, P&L, non-performing and forborne exposures, and collateral received. Mostly quarterly.", "deeper": "Lesson 7: Default downstream: provisions, write-offs, FINREP"}, "COREP": {"full": "Common reporting", "def": "EBA supervisory templates on own funds and capital requirements: credit risk under SA and IRB, large exposures, leverage and liquidity.", "deeper": "Lesson 9: Traceability: report to data product"}, "ITS": {"full": "Implementing Technical Standards", "def": "Binding EU standards. The reporting ITS fix the FINREP and COREP templates and instructions."}, "DPM": {"full": "Data Point Model", "def": "The EBA’s dictionary of every reportable data point and its meaning. Framework 4.2 completed the move to DPM 2.0, a semantic, metadata-driven model."}, "Validation rule": {"def": "A published check inside or across templates, for example ‘total of breakdown = total’. Breaking one can block or flag a submission."}, "SA": {"full": "Standardised Approach", "def": "Credit risk capital using regulatory risk weights by exposure class. It is reported in COREP C 07, where ‘exposures in default’ is its own class."}, "IRB": {"full": "Internal Ratings-Based approach", "def": "Credit risk capital using the bank’s own PD and LGD models. Defaulted exposures have PD = 100%. It is reported in COREP C 08."}, "RWA": {"full": "Risk-weighted assets", "def": "Exposures weighted for risk. Capital requirements are a percentage of RWA."}, "BCBS 239": {"def": "The Basel Committee’s 2013 principles for risk data aggregation and risk reporting: governance, accuracy, completeness, timeliness and adaptability. The ECB set out its expectations in a 2024 guide.", "deeper": "Lesson 11: Discrepancies, business rules and acceptance criteria"}, "Lineage": {"def": "The documented path a number takes from source system to report cell, including every transformation and control on the way.", "deeper": "Lesson 9: Traceability: report to data product"}, "Data contract": {"def": "An agreement between a data producer and its consumers on schema, definitions, quality thresholds and delivery times."}, "Reporting agent": {"def": "In AnaCredit, the bank entity that sends the report."}, "Observed agent": {"def": "In AnaCredit, the branch or head office whose loans are being reported, including foreign branches."}, "JBRC": {"full": "Joint Bank Reporting Committee", "def": "A forum of the ECB, EBA, SRB and banks working towards ‘define once, report once’."}, "BIRD": {"full": "Banks’ Integrated Reporting Dictionary", "def": "A voluntary, ECB-supported input data model and transformation rules that banks can use to produce reports consistently."}, "Schakel": {"def": "Dutch for ‘link’ or ‘connector’: the role between Business, Data, Risk and IT."}, "Basel Committee": {"full": "Basel Committee on Banking Supervision (BCBS)", "def": "The global standard-setter for bank regulation (Basel III, BCBS 239). Its standards become EU law through the CRR and CRD."}, "SSM": {"full": "Single Supervisory Mechanism", "def": "ECB Banking Supervision. It supervises significant euro-area banks directly through Joint Supervisory Teams, with national supervisors such as DNB."}, "JST": {"full": "Joint Supervisory Team", "def": "The ECB and national supervisors who supervise one significant bank day to day."}, "SRB": {"full": "Single Resolution Board", "def": "The EU authority that plans and carries out the resolution of significant banks in the banking union. It collects resolution reporting."}, "NRA": {"full": "National resolution authority", "def": "In the Netherlands that is DNB. It works with the SRB and handles resolution for smaller banks."}, "AFM": {"full": "Autoriteit Financiële Markten", "def": "The Dutch conduct supervisor: how banks treat customers and behave in markets. It does not handle prudential reporting."}, "DGS": {"full": "Deposit Guarantee Scheme", "def": "Protects depositors up to €100,000 per person per bank. In the Netherlands DNB administers it and pays out within seven working days, funded by the banks’ ex-ante Deposit Guarantee Fund.", "deeper": "Lesson 1: The regulatory framework: players and purposes"}, "SCV": {"full": "Single Customer View (IKB, Individueel Klantbeeld)", "def": "A standard file listing all deposits per depositor, with eligibility markings. DNB uses it to calculate and pay DGS compensation fast. It is a party-data product in disguise.", "deeper": "Lesson 1: The regulatory framework: players and purposes"}, "Pillar 3": {"def": "Public disclosures of a bank’s risks and capital, so that markets can judge it. Largely built from the same data as COREP and FINREP."}, "Wft": {"full": "Wet op het financieel toezicht", "def": "The Dutch Financial Supervision Act. DGS and many national rules hang off it."}, "BRRD": {"full": "Bank Recovery and Resolution Directive", "def": "The EU rulebook for recovery and resolution planning. Resolution reporting comes from it."}, "NCV": {"full": "Net collateral value", "def": "What the collateral is really worth to the bank: market value, minus haircuts, minus claims of other lenders ranking ahead. Check the bank’s own definition, as details vary.", "deeper": "Lesson 6: Collateral: NCV, LTV and the consumption view"}, "Consumption view": {"def": "An agreed, documented subset of a data product shaped for specific consumers, such as Finance & Risk reporting: the attributes, grain, definitions and refresh they can rely on."}, "Grain": {"def": "The level of detail of one row: per account, per facility, per instrument, per obligor or per group. Most reporting gaps are grain mismatches."}, "Loan tape": {"def": "A loan-level dataset with one row per loan and many attributes. Regulatory loan tapes in the Netherlands include DNB’s quarterly residential (RRE) and commercial (CRE) real estate reports; others serve securitisation, collateral pools or NPL sales.", "deeper": "Lesson 8: AnaCredit and loan tapes"}, "RRE": {"full": "Residential real estate reporting", "def": "DNB’s quarterly loan-level collection on residential mortgages extended by banks, specified in a logical data model and data delivery agreement."}, "CRE": {"full": "Commercial real estate reporting", "def": "DNB’s quarterly loan-level collection on banks’ commercial real estate portfolios, introduced in 2019."}, "Synthetic data": {"def": "Made-up records built to test specific scenarios, such as a borrower on day 90 against day 91, with no real customer data. It covers edge cases that production data may not contain.", "deeper": "Lesson 10: Synthetic data testing and the DoD test plan"}, "Acceptance criteria": {"def": "Testable conditions that must be true for a requirement to count as delivered, often written as Given / When / Then."}, "Business rule": {"def": "A precise statement of how data must behave or be derived, for example ‘a non-retail obligor in default has all facilities in default’."}, "Write-off": {"def": "Removing all or part of a loan from the balance sheet when there is no reasonable expectation of recovery. It reduces both the gross carrying amount and the allowance."}, "Allowance": {"full": "Loss allowance / provision", "def": "The expected credit loss amount set aside against loans. Under IFRS 9 it is 12-month ECL in Stage 1 and lifetime ECL in Stages 2 and 3."}, "ECL": {"full": "Expected credit loss", "def": "The IFRS 9 impairment measure: probability-weighted loss over 12 months or the lifetime of the loan."}, "PD": {"full": "Probability of default", "def": "The chance an obligor defaults within a year. Internal ratings map to PD bands on a master scale; a defaulted obligor has PD = 100%."}, "Rating": {"def": "An internal grade of an obligor’s creditworthiness on the bank’s master scale, with a rating date, model and any override. Defaulted obligors carry a default grade.", "deeper": "Lesson 4: Obligor data, ratings and financial statements"}, "Power BI": {"def": "Microsoft’s reporting and analysis tool. Useful for profiling test data, comparing source against report, and showing test evidence."}, "Test plan": {"def": "An agreed document of scope, test cases, data, environments, roles, entry and exit criteria, and how defects are handled.", "deeper": "Lesson 10: Synthetic data testing and the DoD test plan"}}</script>
+<script>(function(){
+"use strict";
+var D=JSON.parse(document.getElementById('lesson-data').textContent);
+var G=JSON.parse(document.getElementById('glossary-data').textContent);
+var KEY='rds-school:';
+function lsGet(k,d){try{var v=localStorage.getItem(KEY+k);return v===null?d:JSON.parse(v);}catch(e){return d;}}
+function lsSet(k,v){try{localStorage.setItem(KEY+k,JSON.stringify(v));}catch(e){}}
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+
+/* ---------- mascot: Draadje, a ball of thread ---------- */
+function mascot(mood,cls){
+  var mouth={happy:'<path d="M41 62 Q50 71 59 62" stroke="#1f2a37" stroke-width="3.5" fill="none" stroke-linecap="round"/>',
+    think:'<path d="M43 64 L57 62" stroke="#1f2a37" stroke-width="3.5" stroke-linecap="round"/>',
+    wow:'<ellipse cx="50" cy="65" rx="5" ry="6.5" fill="#1f2a37"/>',
+    oops:'<path d="M42 66 Q46 61 50 66 Q54 71 58 66" stroke="#1f2a37" stroke-width="3.5" fill="none" stroke-linecap="round"/>'}[mood]||'';
+  var eyes=mood==='think'?'<circle cx="41" cy="46" r="5" fill="#fff"/><circle cx="59" cy="46" r="5" fill="#fff"/><circle cx="42.5" cy="43.5" r="2.6" fill="#1f2a37"/><circle cx="60.5" cy="43.5" r="2.6" fill="#1f2a37"/>'
+    :'<circle cx="41" cy="48" r="5.5" fill="#fff"/><circle cx="59" cy="48" r="5.5" fill="#fff"/><circle cx="41.5" cy="49" r="3" fill="#1f2a37"/><circle cx="59.5" cy="49" r="3" fill="#1f2a37"/>';
+  var extra=mood==='oops'?'<path d="M74 30 q4 7 0 10 q-4 -3 0 -10z" fill="#7cc8ff"/>':(mood==='wow'?'<path d="M78 22 l3 -7 M84 28 l7 -3 M70 18 l0 -7" stroke="#ffc23d" stroke-width="3" stroke-linecap="round"/>':'');
+  return '<svg class="'+(cls||'')+'" viewBox="0 0 100 100" aria-hidden="true">'+
+   '<path d="M80 74 C92 80 94 92 84 96 C76 99 70 92 62 95" stroke="#9b6bff" stroke-width="3.5" fill="none" stroke-linecap="round"/>'+
+   '<circle cx="50" cy="54" r="34" fill="#1cb0a0"/>'+
+   '<path d="M22 44 Q50 30 78 46 M18 58 Q50 44 82 62 M26 76 Q52 62 76 80 M36 24 Q28 54 40 86 M62 22 Q76 50 64 87" stroke="#7fe0d3" stroke-width="3" fill="none" opacity=".75"/>'+
+   '<circle cx="50" cy="54" r="34" fill="none" stroke="#128a7d" stroke-width="3"/>'+
+   '<circle cx="33" cy="60" r="4.5" fill="#ff9aa2" opacity=".7"/><circle cx="67" cy="60" r="4.5" fill="#ff9aa2" opacity=".7"/>'+
+   eyes+mouth+extra+'</svg>';
+}
+window.RDSmascot=mascot;
+
+/* ---------- text with glossary terms ---------- */
+function fmt(s){
+  s=String(s);
+  s=s.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g,function(m,t,l){
+    var k=t.trim();var lab=l||t;
+    if(!G[k]){console.warn('glossary missing',k);return lab;}
+    return '<button type="button" class="term" data-term="'+esc(k)+'">'+lab+'</button>';});
+  s=s.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
+  return s;
+}
+function plain(s){return String(s).replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g,function(m,t,l){return l||t;}).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');}
+
+/* ---------- header state ---------- */
+var state={done:0,total:0,correct:0,tries:0,xp:0};
+var units=[];
+function today(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+function streak(){
+  var s=lsGet('streak',{n:0,last:''});var t=today();
+  if(s.last===t)return s.n;
+  var y=new Date();y.setDate(y.getDate()-1);var yy=y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate();
+  s.n=(s.last===yy)?s.n+1:1;s.last=t;lsSet('streak',s);return s.n;
+}
+function totalXP(){return lsGet('xp',0);}
+function addXP(n){state.xp+=n;lsSet('xp',totalXP()+n);paint();}
+function paint(){
+  var p=document.querySelector('.pbar i');if(p)p.style.width=(state.total?Math.round(100*state.done/state.total):0)+'%';
+  var x=document.getElementById('hdrXP');if(x)x.textContent=totalXP();
+}
+function verdict(box,kind,head,body){
+  var mood=kind==='ok'?'happy':(kind==='no'?'oops':'think');
+  var v=el('div','verdict '+kind,mascot(mood)+'<div><b class="h">'+head+'</b>'+fmt(body||'')+'</div>');
+  v.setAttribute('role','status');box.appendChild(v);return v;
+}
+var praise=['Nice thread!','Spot on.','Clean lineage.','Exactly.','That ties up.'];
+var miss=['Not quite.','Close, but no.','Let’s untangle that.','Good guess, wrong thread.'];
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function unitDone(u,ok,scored){
+  if(u._done)return;u._done=true;state.done++;
+  if(scored){state.tries++;if(ok){state.correct++;addXP(10);}else addXP(2);}else addXP(5);
+  paint();if(state.done===state.total)finish();
+}
+
+/* ---------- renderers ---------- */
+var R={};
+R.text=function(u,b){};
+R.mcq=function(u,b){
+  var o=el('div','opts');
+  u.options.forEach(function(t,i){
+    var bt=el('button','opt',plain(t));bt.type='button';
+    bt.onclick=function(ev){if(ev.target.closest('.term'))return;
+      o.querySelectorAll('.opt').forEach(function(x){x.disabled=true;});
+      var ok=i===u.answer;bt.classList.add(ok?'right':'wrong');
+      if(!ok)o.children[u.answer].classList.add('missed');
+      verdict(b,ok?'ok':'no',ok?pick(praise):pick(miss)+' The answer is: '+u.options[u.answer].replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g,function(m,t,l){return l||t;}),u.why);
+      unitDone(u,ok,true);};
+    o.appendChild(bt);});
+  b.appendChild(o);
+};
+R.sort=function(u,b){
+  var picks={};var list=el('div');
+  u.items.forEach(function(it,i){
+    var row=el('div','sitem','<div class="lbl">'+plain(it[0])+'</div>');
+    var bk=el('div','bk');
+    u.buckets.forEach(function(bn,j){var x=el('button','bkb',esc(bn));x.type='button';x.setAttribute('aria-pressed','false');
+      x.onclick=function(){if(u._done)return;picks[i]=j;bk.querySelectorAll('.bkb').forEach(function(y){y.setAttribute('aria-pressed','false');});x.setAttribute('aria-pressed','true');chk.disabled=Object.keys(picks).length<u.items.length;};
+      bk.appendChild(x);});
+    row.appendChild(bk);list.appendChild(row);});
+  b.appendChild(list);
+  var chk=el('button','btn primary','Check');chk.type='button';chk.disabled=true;
+  chk.onclick=function(){
+    var n=0;list.querySelectorAll('.sitem').forEach(function(row,i){var ok=picks[i]===u.items[i][1];if(ok)n++;row.classList.add(ok?'ok':'bad');
+      if(!ok)row.appendChild(el('div','fix','→ '+esc(u.buckets[u.items[i][1]])+(u.items[i][2]?'. '+fmt(u.items[i][2]):'')));
+      else if(u.items[i][2])row.appendChild(el('div','fix',fmt(u.items[i][2])));});
+    chk.disabled=true;var all=n===u.items.length;
+    verdict(b,all?'ok':'no',n+' of '+u.items.length+' right.',u.why||'');
+    unitDone(u,n>=Math.ceil(u.items.length*0.75),true);};
+  var r=el('div','row');r.appendChild(chk);b.appendChild(r);
+};
+R.order=function(u,b){
+  var cur=u.items.map(function(t,i){return i;});
+  // deterministic shuffle
+  var seed=u.items.length*7+3;cur.sort(function(a,c){return ((a*seed)%11)-((c*seed)%11);});
+  if(cur.every(function(v,i){return v===i;}))cur.reverse();
+  var list=el('div');
+  function draw(){list.innerHTML='';cur.forEach(function(ix,pos){
+    var r=el('div','oitem','<span class="n">'+(pos+1)+'</span><span class="tx">'+fmt(u.items[ix])+'</span>');
+    var up=el('button',null,'↑');up.type='button';up.setAttribute('aria-label','Move up');up.disabled=pos===0||u._done;
+    var dn=el('button',null,'↓');dn.type='button';dn.setAttribute('aria-label','Move down');dn.disabled=pos===cur.length-1||u._done;
+    up.onclick=function(){var t=cur[pos-1];cur[pos-1]=cur[pos];cur[pos]=t;draw();};
+    dn.onclick=function(){var t=cur[pos+1];cur[pos+1]=cur[pos];cur[pos]=t;draw();};
+    r.appendChild(up);r.appendChild(dn);list.appendChild(r);});}
+  draw();b.appendChild(list);
+  var chk=el('button','btn primary','Check order');chk.type='button';
+  chk.onclick=function(){var n=0;var rows=list.querySelectorAll('.oitem');cur.forEach(function(ix,pos){var ok=ix===pos;if(ok)n++;rows[pos].classList.add(ok?'ok':'bad');});
+    chk.disabled=true;var all=n===cur.length;
+    var right=u.items.map(function(t,i){return (i+1)+'. '+t;}).join('<br>');
+    verdict(b,all?'ok':'no',all?pick(praise):n+' of '+cur.length+' in the right place. The order is:',(all?'':right+'<br><br>')+(u.why||''));
+    unitDone(u,all,true);draw();};
+  var r=el('div','row');r.appendChild(chk);b.appendChild(r);
+};
+R.explore=function(u,b){
+  var seen={};var tiles=el('div','tiles');var det=el('div','detail',fmt(u.hint||'Tap a tile to open it.'));
+  u.tiles.forEach(function(t,i){var x=el('button','tile','<span class="ic">'+(t.icon||'•')+'</span><b>'+plain(t.title)+'</b><small>'+plain(t.sub||'')+'</small>');
+    x.type='button';x.setAttribute('aria-pressed','false');
+    x.onclick=function(ev){if(ev.target.closest('.term'))return;tiles.querySelectorAll('.tile').forEach(function(y){y.setAttribute('aria-pressed','false');});x.setAttribute('aria-pressed','true');x.classList.add('seen');
+      det.innerHTML='<b>'+plain(t.title)+'</b>'+fmt(t.body);seen[i]=1;
+      if(Object.keys(seen).length===u.tiles.length)unitDone(u,true,false);};
+    tiles.appendChild(x);});
+  b.appendChild(tiles);b.appendChild(det);
+};
+R.trace=function(u,b){
+  var hops=[];u.hops.forEach(function(h){var d=el('div','hop','<b>'+fmt(h.title)+'</b><div>'+fmt(h.body)+'</div>'+(h.control?'<div class="ctl">Control: '+fmt(h.control)+'</div>':''));b.appendChild(d);hops.push(d);});
+  var i=0;var bt=el('button','btn primary',u.start||'Follow the thread');bt.type='button';
+  bt.onclick=function(){if(i<hops.length){hops[i].classList.add('show');i++;bt.textContent=i<hops.length?'Next hop ↓':'Back at the source ✓';}
+    if(i>=hops.length){bt.disabled=true;unitDone(u,true,false);}};
+  var r=el('div','row');r.appendChild(bt);b.appendChild(r);
+};
+R.say=function(u,b){
+  b.appendChild(el('div','case','<b>Situation:</b> '+fmt(u.situation)));
+  var row=el('div','sayrow');row.setAttribute('role','tablist');var line=el('div','sayline',fmt('Pick who is across the table.'));
+  var seen={};
+  u.lines.forEach(function(l,i){var t=el('button','saytab',esc(l[0]));t.type='button';t.setAttribute('role','tab');t.setAttribute('aria-selected','false');
+    t.onclick=function(){row.querySelectorAll('.saytab').forEach(function(y){y.setAttribute('aria-selected','false');});t.setAttribute('aria-selected','true');
+      line.innerHTML='“'+fmt(l[1])+'”'+(l[2]?'<small>'+fmt(l[2])+'</small>':'');seen[i]=1;if(Object.keys(seen).length===u.lines.length)unitDone(u,true,false);};
+    row.appendChild(t);});
+  b.appendChild(row);b.appendChild(line);
+};
+R.recap=function(u,b){var g=el('div','recap');u.cards.forEach(function(c){g.appendChild(el('div','rc','<b>'+fmt(c[0])+'</b>'+fmt(c[1])));});b.appendChild(g);
+  var bt=el('button','btn primary','Got it');bt.type='button';bt.onclick=function(){bt.disabled=true;bt.textContent='✓ Recap done';unitDone(u,true,false);};var r=el('div','row');r.style.marginTop='12px';r.appendChild(bt);b.appendChild(r);};
+
+/* sim: definition of default counter */
+R.dodsim=function(u,b){
+  var box=el('div','sim');
+  box.innerHTML='<div class="row" style="gap:18px;align-items:flex-start">'+
+   '<div class="ctrl"><label for="ds-seg">Obligor type</label><select id="ds-seg"><option value="r">Retail (absolute limit €100)</option><option value="n">Non-retail (absolute limit €500)</option></select></div>'+
+   '<div class="ctrl"><label for="ds-pd">Total amount past due (€)</label><input id="ds-pd" type="number" min="0" step="10" value="'+(u.pd||650)+'"></div>'+
+   '<div class="ctrl"><label for="ds-ex">Total on-balance exposure (€)</label><input id="ds-ex" type="number" min="1" step="1000" value="'+(u.ex||40000)+'"></div></div>'+
+   '<div class="ctrl"><label for="ds-d">Consecutive days both limits are breached: <span id="ds-dv"></span></label><input id="ds-d" type="range" min="0" max="180" value="40"></div>'+
+   '<div class="counter" aria-hidden="true"><i id="ds-bar"></i><span class="m90" style="left:50%"></span></div>'+
+   '<div class="lights"><div class="light" id="ds-a"></div><div class="light" id="ds-r"></div></div>'+
+   '<div class="status" id="ds-st" aria-live="polite"></div>';
+  b.appendChild(box);
+  var touched=0;
+  function q(id){return box.querySelector('#'+id);}
+  function upd(){
+    var seg=q('ds-seg').value,pd=+q('ds-pd').value||0,ex=Math.max(1,+q('ds-ex').value||1),d=+q('ds-d').value;
+    var lim=seg==='r'?100:500,rel=100*pd/ex;
+    var aOn=pd>lim,rOn=rel>1;
+    q('ds-a').className='light '+(aOn?'on':'off');q('ds-a').innerHTML='Absolute test<span class="v">€'+pd.toLocaleString('en')+(aOn?' > ':' ≤ ')+'€'+lim+'</span>'+(aOn?'Breached':'Not breached');
+    q('ds-r').className='light '+(rOn?'on':'off');q('ds-r').innerHTML='Relative test<span class="v">'+rel.toFixed(2)+'%'+(rOn?' > ':' ≤ ')+'1%</span>'+(rOn?'Breached':'Not breached');
+    var mat=aOn&&rOn;var days=mat?d:0;
+    q('ds-dv').textContent=mat?d+' days':'counter not running (not material)';
+    q('ds-bar').style.width=Math.min(100,days/180*100)+'%';
+    var st=q('ds-st');
+    if(!mat){st.className='status perf';st.textContent='Not material: no default counter. Performing (for past-due purposes)';}
+    else if(days>90){st.className='status def';st.textContent='DEFAULT: material past due for more than 90 consecutive days';}
+    else if(days>0){st.className='status pd';st.textContent='Material past due, day '+days+' of 90. Watch it, not yet default';}
+    else{st.className='status pd';st.textContent='Material, counter at day 0';}
+    touched++;if(touched>3)unitDone(u,true,false);
+  }
+  ['ds-seg','ds-pd','ds-ex','ds-d'].forEach(function(id){q(id).addEventListener('input',upd);});
+  upd();touched=0;
+};
+/* sim: net collateral value + allocation */
+R.allocsim=function(u,b){
+  var box=el('div','sim');
+  box.innerHTML='<div class="row" style="gap:18px;align-items:flex-start">'+
+   '<div class="ctrl"><label for="al-v">Warehouse market value (€)</label><input id="al-v" type="number" step="50000" value="3000000"></div>'+
+   '<div class="ctrl"><label for="al-h">Haircut (%)</label><input id="al-h" type="number" min="0" max="90" step="5" value="20"></div>'+
+   '<div class="ctrl"><label for="al-p">Prior-ranking claims (€)</label><input id="al-p" type="number" min="0" step="50000" value="0"></div></div>'+
+   '<div class="row" style="gap:18px;align-items:flex-start"><div class="ctrl"><label for="al-a">Term loan (€)</label><input id="al-a" type="number" step="50000" value="2000000"></div>'+
+   '<div class="ctrl"><label for="al-b">Revolving credit drawn (€)</label><input id="al-b" type="number" step="50000" value="2500000"></div>'+
+   '<div class="ctrl"><label for="al-m">Allocation method</label><select id="al-m"><option value="p">Pro rata by exposure</option><option value="s">Seniority: term loan first</option></select></div></div>'+
+   '<div class="lights"><div class="light off" id="al-ncv"></div><div class="light off" id="al-ltv"></div></div>'+
+   '<div class="tbw"><table class="t"><thead><tr><th>Loan</th><th style="text-align:right">Exposure</th><th style="text-align:right">Allocated NCV</th><th style="text-align:right">Uncovered</th></tr></thead><tbody id="al-t"></tbody></table></div>'+
+   '<div class="note" id="al-n" aria-live="polite"></div>';
+  b.appendChild(box);var touched=0;
+  function q(id){return box.querySelector('#'+id);}
+  function eur(x){return '€'+Math.round(x).toLocaleString('en');}
+  function upd(){
+    var v=Math.max(0,+q('al-v').value||0),h=Math.min(90,Math.max(0,+q('al-h').value||0)),pc=Math.max(0,+q('al-p').value||0),A=Math.max(0,+q('al-a').value||0),B=Math.max(0,+q('al-b').value||0),m=q('al-m').value;
+    var ncv=Math.max(0,v*(1-h/100)-pc),a,bb;
+    if(m==='p'){var tot=A+B||1;a=Math.min(A,ncv*A/tot);bb=Math.min(B,ncv*B/tot);}else{a=Math.min(A,ncv);bb=Math.min(B,ncv-a);}
+    q('al-ncv').innerHTML='Net collateral value<span class="v">'+eur(ncv)+'</span>'+eur(v)+' − '+h+'% haircut − '+eur(pc)+' prior claims';
+    var ltv=v?Math.round(100*(A+B+pc)/v):0;
+    q('al-ltv').className='light '+(ltv>100?'on':'off');
+    q('al-ltv').innerHTML='Loan-to-value (incl. prior claims)<span class="v">'+(v?ltv+'%':'n/a')+'</span>('+eur(A+B)+' + '+eur(pc)+') ÷ '+eur(v);
+    function row(n,e,al){return '<tr><td>'+n+'</td><td class="num">'+eur(e)+'</td><td class="num">'+eur(al)+'</td><td class="num">'+eur(e-al)+'</td></tr>';}
+    q('al-t').innerHTML=row('Term loan',A,a)+row('Revolving credit',B,bb)+'<tr><td><b>Total</b></td><td class="num">'+eur(A+B)+'</td><td class="num">'+eur(a+bb)+'</td><td class="num">'+eur(A+B-a-bb)+'</td></tr>';
+    q('al-n').innerHTML='Allocated in total: <b>'+eur(a+bb)+'</b>. This can never be more than the net collateral value, and no loan gets more than its own exposure. Try adding a €1,000,000 prior-ranking mortgage held by another lender and watch the NCV and LTV move.';
+    touched++;if(touched>3)unitDone(u,true,false);
+  }
+  ['al-v','al-h','al-p','al-a','al-b','al-m'].forEach(function(id){q(id).addEventListener('input',upd);});upd();touched=0;
+};
+
+/* ---------- build page ---------- */
+var main=document.getElementById('units');
+D.units.forEach(function(u,i){
+  var c=el('section','unit');c.id='u'+(i+1);
+  c.appendChild(el('span','tag t-'+(u.color||'teal'),esc(u.tag||'')));
+  if(u.title)c.appendChild(el('h2',null,fmt(u.title)));
+  if(u.body)c.appendChild(el('div',null,fmt(u.body)));
+  if(u.case)c.appendChild(el('div','case','<b>Molenaar Bouw:</b> '+fmt(u.case)));
+  if(u.table){var tb='<div style="overflow-x:auto"><table class="t"><thead><tr>'+u.table.head.map(function(h){return '<th>'+esc(h)+'</th>';}).join('')+'</tr></thead><tbody>'+u.table.rows.map(function(r){return '<tr>'+r.map(function(x){return '<td>'+fmt(x)+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table></div>';c.appendChild(el('div',null,tb));}
+  if(u.prompt)c.appendChild(el('p',null,'<b>'+fmt(u.prompt)+'</b>'));
+  if(R[u.type])R[u.type](u,c);
+  if(u.note)c.appendChild(el('div','note',fmt(u.note)));
+  if(u.type!=='text'){units.push(u);state.total++;}
+  main.appendChild(c);
+});
+paint();
+var sn=streak();var sf=document.getElementById('hdrFire');if(sf)sf.textContent=sn;
+
+/* ---------- glossary pop & dialog ---------- */
+var pop=null;
+function closePop(){if(pop){pop.remove();pop=null;}}
+document.addEventListener('click',function(e){
+  var t=e.target.closest('.term');
+  if(!t){if(pop&&!e.target.closest('.pop'))closePop();return;}
+  e.preventDefault();e.stopPropagation();closePop();
+  var g=G[t.dataset.term];pop=el('div','pop','<b>'+esc(g.full||t.dataset.term)+'</b>'+fmt(g.def)+(g.deeper?'<span class="deeper">Deeper: '+esc(g.deeper)+'</span>':''));
+  document.body.appendChild(pop);var r=t.getBoundingClientRect();
+  var x=Math.min(window.innerWidth-pop.offsetWidth-10,Math.max(10,r.left));var y=r.bottom+8;
+  if(y+pop.offsetHeight>window.innerHeight-10)y=r.top-pop.offsetHeight-8;
+  pop.style.left=x+'px';pop.style.top=Math.max(10,y)+'px';
+},true);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closePop();});
+window.addEventListener('scroll',closePop,{passive:true});
+var dlg=document.getElementById('gl');
+if(dlg){
+  var keys=Object.keys(G).sort(function(a,b){return a.toLowerCase()<b.toLowerCase()?-1:1;});
+  var dl=dlg.querySelector('dl');
+  dl.innerHTML=keys.map(function(k){var g=G[k];return '<div data-k="'+esc((k+' '+(g.full||'')+' '+g.def).toLowerCase())+'"><dt>'+esc(k)+(g.full&&g.full!==k?' · '+esc(g.full):'')+'</dt><dd>'+g.def.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g,function(m,t,l){return l||t;})+(g.deeper?' <i>(Deeper: '+esc(g.deeper)+')</i>':'')+'</dd></div>';}).join('');
+  document.getElementById('glBtn').onclick=function(){dlg.showModal();dlg.querySelector('input').focus();};
+  dlg.querySelector('.x').onclick=function(){dlg.close();};
+  dlg.querySelector('input').oninput=function(){var v=this.value.toLowerCase();dl.querySelectorAll('div').forEach(function(d){d.style.display=d.dataset.k.indexOf(v)>=0?'':'none';});};
+}
+
+/* ---------- finish ---------- */
+function finish(){
+  var f=document.getElementById('finish');if(!f)return;
+  var acc=state.tries?Math.round(100*state.correct/state.tries):100;
+  f.querySelector('#fX').textContent='+'+state.xp;f.querySelector('#fA').textContent=acc+'%';f.querySelector('#fF').textContent=sn;
+  f.classList.add('show');
+  if(D.assessment){
+    var cb=document.getElementById('certBox');var passed=acc>=70;
+    f.querySelector('h2').textContent=passed?'You passed! ('+acc+'%)':'Score: '+acc+'%. You need 70% to pass';
+    if(passed){var dn0=lsGet('done',{});dn0[D.id]=1;lsSet('done',dn0);lsSet('assess',{score:acc,date:new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})});}
+    if(cb){cb.style.display='block';cb.querySelector('.pass').style.display=passed?'block':'none';cb.querySelector('.fail').style.display=passed?'none':'block';}
+    setTimeout(function(){f.scrollIntoView({behavior:'smooth',block:'center'});},300);if(passed)confetti();return;
+  }
+  var dn=lsGet('done',{});dn[D.id]=1;lsSet('done',dn);
+  setTimeout(function(){f.scrollIntoView({behavior:'smooth',block:'center'});},300);confetti();
+}
+function confetti(){
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var c=el('canvas','conf');document.body.appendChild(c);var x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+  var cols=['#1cb0a0','#1c8fe0','#ffc23d','#ff5a5f','#9b6bff','#4cc417'];
+  var P=[];for(var i=0;i<140;i++)P.push({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,v:2+Math.random()*4,s:4+Math.random()*6,r:Math.random()*6,c:cols[i%6],w:Math.random()*2-1});
+  var t=0;(function f(){x.clearRect(0,0,c.width,c.height);P.forEach(function(p){p.y+=p.v;p.x+=p.w;p.r+=.1;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);x.restore();});
+    if(++t<200)requestAnimationFrame(f);else c.remove();})();
+}
+window.RDS={finish:finish};
+var cbx=document.getElementById('certBox');
+if(cbx){
+  var nm=cbx.querySelector('#certName');try{nm.value=localStorage.getItem(KEY+'name')||'';}catch(e){}
+  cbx.querySelector('#certMake').onclick=function(){
+    var n=nm.value.trim();if(!n){nm.focus();return;}try{localStorage.setItem(KEY+'name',n);}catch(e){}
+    var a=lsGet('assess',{score:'',date:''});var c=cbx.querySelector('.cert');
+    c.querySelector('.cn').textContent=n;c.querySelector('.cd').textContent=a.date||new Date().toLocaleDateString('en-GB');c.querySelector('.cs').textContent=a.score?(', with a score of '+a.score+'%'):'';
+    c.style.display='block';cbx.querySelector('#certPrint').style.display='inline-block';c.scrollIntoView({behavior:'smooth',block:'center'});};
+  cbx.querySelector('#certPrint').onclick=function(){document.body.classList.add('printcert');try{window.print();}catch(e){}setTimeout(function(){document.body.classList.remove('printcert');},500);};
+  cbx.querySelector('#retake').onclick=function(){location.reload();};
+}
+})();
+</script><script>document.getElementById('mIntro').outerHTML=RDSmascot('happy','mascot');document.getElementById('mFin').outerHTML=RDSmascot('wow','mascot');var mc=document.getElementById('mCert');if(mc)mc.outerHTML=RDSmascot('happy','mascot');</script></body></html>
