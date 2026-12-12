@@ -1,0 +1,900 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The wider map: what else banks report · Regulatory Data School</title>
+<meta name="claude:search" content="An interactive online course on regulatory data in banking, in four modules with a capstone case and a final assessment: the regulatory framework and its players, the deposit guarantee scheme, definition of default, collateral, party, rating and obligor data, FINREP, AnaCredit and loan tapes, synthetic data testing and traceability. Learners predict answers, sort items, use simulators and earn a certificate of completion. Duolingo-style e-learning course.">
+<meta name="description" content="How bank data becomes a regulatory report: a free interactive course on regulatory data in banking by Elizabeth Cecilia.">
+<style>@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+:root{
+  --teal:#1cb0a0;--teal-d:#128a7d;--blue:#1c8fe0;--blue-d:#1470b3;--gold:#ffc23d;--gold-d:#d99a00;
+  --red:#ff5a5f;--red-d:#d63c41;--purple:#9b6bff;--purple-d:#7547d6;--green:#4cc417;--green-d:#3a9a10;
+  --bg:#f6f8fb;--card:#ffffff;--ink:#1f2a37;--muted:#5d6b7a;--line:#e3e8ef;--soft:#eef3f8;
+  --shadow:0 2px 0 var(--line);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#10161d;--card:#18212b;--ink:#e8eef5;--muted:#9fb0c2;--line:#2b3846;--soft:#1f2a36;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,-apple-system,Segoe UI,sans-serif;font-size:17px;line-height:1.55}
+a{color:var(--blue)}
+.wrap{max-width:820px;margin:0 auto;padding:0 18px 60px}
+/* header */
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--line)}
+.top-in{max-width:820px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:12px}
+.top .home{font-weight:900;text-decoration:none;color:var(--teal-d);white-space:nowrap;font-size:15px}
+.pbar{flex:1;height:14px;background:var(--soft);border-radius:99px;overflow:hidden;min-width:60px}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--green));border-radius:99px;transition:width .5s}
+.chip{font-weight:800;font-size:15px;white-space:nowrap}
+.chip.fire{color:#ff8a00}.chip.xp{color:var(--gold-d)}
+.gbtn{font:inherit;font-weight:800;font-size:14px;border:2px solid var(--line);border-bottom-width:4px;background:var(--card);color:var(--ink);border-radius:12px;padding:5px 10px;cursor:pointer}
+/* hero */
+.hero{padding:26px 0 6px}
+.eyebrow{font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:13px;color:var(--purple-d)}
+h1{font-size:34px;line-height:1.15;margin:6px 0 10px;font-weight:900}
+h2{font-size:23px;margin:4px 0 10px;font-weight:900}
+h3{font-size:18px;margin:14px 0 6px;font-weight:800}
+.byline{color:var(--muted);font-size:15px;margin:6px 0 0}
+.intro{display:flex;gap:14px;align-items:flex-end;margin:18px 0 6px}
+.intro .mascot{width:86px;height:86px;flex:none}
+.bubble{position:relative;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 16px;font-weight:600}
+.bubble:before{content:"";position:absolute;left:-10px;bottom:18px;border:8px solid transparent;border-right-color:var(--line)}
+/* goals */
+.goals{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 18px;margin:16px 0}
+.goals ul{margin:4px 0;padding-left:20px}
+/* unit cards */
+.unit{background:var(--card);border:2px solid var(--line);border-bottom-width:5px;border-radius:20px;padding:18px 20px;margin:20px 0}
+.tag{display:inline-block;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;color:#fff;border-radius:8px;padding:3px 9px;margin-bottom:8px}
+.t-teal{background:var(--teal)}.t-blue{background:var(--blue)}.t-gold{background:var(--gold-d)}.t-red{background:var(--red)}.t-purple{background:var(--purple)}.t-green{background:var(--green-d)}
+.unit p{margin:8px 0}
+.note{background:var(--soft);border-radius:12px;padding:10px 14px;font-size:15px;color:var(--muted);margin-top:10px}
+.case{border-left:5px solid var(--gold);background:var(--soft);border-radius:10px;padding:10px 14px;margin:10px 0;font-size:16px}
+.case b{color:var(--gold-d)}
+/* buttons */
+.opts{display:grid;gap:10px;margin:12px 0}
+.opt,.btn{font:inherit;font-weight:700;text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line);border-bottom-width:5px;border-radius:14px;padding:11px 14px;cursor:pointer;transition:transform .05s}
+.opt:hover:not(:disabled),.btn:hover:not(:disabled){border-color:var(--blue)}
+.opt:active:not(:disabled),.btn:active:not(:disabled){transform:translateY(3px);border-bottom-width:2px}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--green);background:color-mix(in srgb,var(--green) 14%,var(--card))}
+.opt.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--card))}
+.opt.missed{outline:3px dashed var(--green);outline-offset:2px}
+.btn.primary,.big-btn{background:var(--green);border-color:var(--green-d);color:#fff;text-align:center}
+.btn.primary:disabled{background:var(--line);border-color:var(--line);color:var(--muted);cursor:default}
+.big-btn{display:inline-block;font-weight:900;font-size:18px;text-decoration:none;border:2px solid var(--green-d);border-bottom-width:5px;border-radius:16px;padding:12px 26px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+/* verdict */
+.verdict{display:flex;gap:12px;align-items:flex-start;margin-top:12px;border-radius:14px;padding:12px 14px;font-weight:600}
+.verdict svg{width:48px;height:48px;flex:none}
+.verdict.ok{background:color-mix(in srgb,var(--green) 15%,var(--card));border:2px solid var(--green)}
+.verdict.no{background:color-mix(in srgb,var(--red) 10%,var(--card));border:2px solid var(--red)}
+.verdict.info{background:var(--soft);border:2px solid var(--line)}
+.verdict b.h{display:block;font-weight:900;font-size:17px}
+/* sort */
+.sitem{border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0}
+.sitem .lbl{font-weight:700;margin-bottom:6px}
+.sitem .bk{display:flex;flex-wrap:wrap;gap:6px}
+.bkb{font:inherit;font-size:14px;font-weight:800;border:2px solid var(--line);border-bottom-width:4px;background:var(--soft);color:var(--ink);border-radius:10px;padding:5px 10px;cursor:pointer}
+.bkb[aria-pressed=true]{background:var(--blue);border-color:var(--blue-d);color:#fff}
+.sitem.ok{border-color:var(--green)}.sitem.bad{border-color:var(--red)}
+.sitem .fix{font-size:14px;color:var(--muted);margin-top:6px}
+/* order */
+.oitem{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:12px;padding:8px 10px;margin:6px 0;background:var(--card)}
+.oitem .n{font-weight:900;color:var(--purple-d);width:22px}
+.oitem .tx{flex:1;font-weight:700}
+.oitem button{font:inherit;border:2px solid var(--line);background:var(--soft);color:var(--ink);border-radius:8px;width:34px;height:32px;cursor:pointer;font-weight:900}
+.oitem.ok{border-color:var(--green)}.oitem.bad{border-color:var(--red)}
+/* explore */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:10px;margin:12px 0}
+.tile{font:inherit;text-align:left;border:2px solid var(--line);border-bottom-width:5px;border-radius:14px;padding:10px 12px;background:var(--card);color:var(--ink);cursor:pointer}
+.tile .ic{font-size:24px;display:block}
+.tile b{display:block;font-weight:900}
+.tile small{color:var(--muted);font-weight:600}
+.tile[aria-pressed=true]{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 10%,var(--card))}
+.tile.seen:after{content:"✓";float:right;color:var(--teal-d);font-weight:900;margin-top:-44px}
+.detail{background:var(--soft);border-radius:14px;padding:12px 16px;min-height:52px}
+.detail ul{margin:6px 0;padding-left:20px}
+/* hops (trace) */
+.hop{border:2px solid var(--line);border-radius:14px;padding:10px 14px;margin:8px 0;display:none}
+.hop.show{display:block;animation:pop .3s}
+.hop .ctl{font-size:14px;color:var(--teal-d);font-weight:800;margin-top:4px}
+@keyframes pop{from{transform:scale(.97);opacity:0}to{transform:none;opacity:1}}
+/* sims */
+.sim{display:grid;gap:12px;margin:12px 0}
+.ctrl{display:grid;gap:4px}
+.ctrl label{font-weight:800;font-size:15px}
+.ctrl input[type=range]{width:100%;accent-color:var(--blue)}
+.ctrl input[type=number],.ctrl select{font:inherit;font-weight:700;padding:7px 10px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);max-width:100%}
+.ctrl input[type=number]{width:200px}
+.lights{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:8px}
+.sim,.unit{min-width:0}.tbw{overflow-x:auto}
+.light{border:2px solid var(--line);border-radius:12px;padding:8px 10px;font-size:14px;font-weight:700}
+.light .v{font-size:19px;font-weight:900;display:block}
+.light.on{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--card))}
+.light.off{border-color:var(--green);background:color-mix(in srgb,var(--green) 10%,var(--card))}
+.status{font-size:20px;font-weight:900;border-radius:14px;padding:10px 14px;text-align:center}
+.status.perf{background:color-mix(in srgb,var(--green) 18%,var(--card));color:var(--green-d)}
+.status.pd{background:color-mix(in srgb,var(--gold) 25%,var(--card));color:var(--gold-d)}
+.status.def{background:color-mix(in srgb,var(--red) 18%,var(--card));color:var(--red-d)}
+.counter{height:16px;background:var(--soft);border-radius:99px;overflow:hidden;position:relative}
+.counter i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.counter .m90{position:absolute;top:-3px;bottom:-3px;width:3px;background:var(--red)}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0}
+table.t th,table.t td{border-bottom:2px solid var(--line);padding:7px 8px;text-align:left}
+table.t th{font-weight:900;color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+table.t td.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:800}
+/* say */
+.sayrow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.saytab{font:inherit;font-weight:800;font-size:14px;border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;background:var(--card);color:var(--ink);padding:6px 12px;cursor:pointer}
+.saytab[aria-selected=true]{background:var(--purple);border-color:var(--purple-d);color:#fff}
+.sayline{font-size:18px;font-weight:700;background:var(--soft);border-left:5px solid var(--purple);border-radius:10px;padding:12px 16px}
+.sayline small{display:block;color:var(--muted);font-weight:600;font-size:14px;margin-top:6px}
+/* recap */
+.recap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px}
+.rc{border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-weight:600;font-size:15px}
+.rc b{display:block;color:var(--teal-d);font-weight:900}
+/* glossary terms */
+.term{font:inherit;color:inherit;background:none;border:none;padding:0;border-bottom:2px dotted var(--blue);cursor:help;font-weight:inherit}
+.pop{position:fixed;z-index:60;max-width:320px;background:var(--card);border:2px solid var(--blue);border-radius:14px;padding:10px 14px;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.pop b{display:block;font-weight:900;color:var(--blue-d)}
+.pop .deeper{display:block;margin-top:4px;color:var(--muted);font-size:13px;font-weight:700}
+dialog.gl{border:2px solid var(--line);border-radius:20px;max-width:640px;width:92vw;background:var(--card);color:var(--ink);padding:0}
+dialog.gl::backdrop{background:rgba(10,20,30,.5)}
+.gl-h{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:2px solid var(--line);position:sticky;top:0;background:var(--card)}
+.gl-h input{flex:1;font:inherit;padding:7px 10px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.gl-b{padding:6px 18px 18px;max-height:65vh;overflow:auto}
+.gl-b dt{font-weight:900;margin-top:10px;color:var(--blue-d)}
+.gl-b dd{margin:2px 0 0 0;font-size:15px}
+/* finish */
+.finish{text-align:center;display:none}
+.finish.show{display:block;animation:pop .4s}
+.finish .mascot{width:110px;height:110px}
+.stats{display:flex;gap:10px;justify-content:center;margin:14px 0;flex-wrap:wrap}
+.ds{border:2px solid var(--line);border-radius:14px;padding:8px 16px;min-width:96px}
+.ds .k{font-size:12px;font-weight:900;text-transform:uppercase;color:var(--muted)}
+.ds .v{font-size:24px;font-weight:900}
+.ds.xp .v{color:var(--gold-d)}.ds.acc .v{color:var(--blue)}.ds.fire .v{color:#ff8a00}
+.navrow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;margin-top:28px;align-items:start}
+.navrow a:nth-child(2){text-align:center;white-space:nowrap}.navrow a:last-child{text-align:right}
+.navrow a{font-weight:800;text-decoration:none}
+footer{margin-top:36px;padding-top:16px;border-top:2px solid var(--line);color:var(--muted);font-size:14px}
+canvas.conf{position:fixed;inset:0;pointer-events:none;z-index:80}
+/* index */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 8px}
+.fchip{font:inherit;font-weight:800;font-size:14px;border:2px solid var(--line);border-bottom-width:4px;border-radius:99px;background:var(--card);color:var(--ink);padding:5px 14px;cursor:pointer}
+.fchip[aria-pressed=true]{background:var(--teal);border-color:var(--teal-d);color:#fff}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:10px}
+.lcard{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:2px solid var(--line);border-bottom-width:5px;border-radius:18px;padding:14px 16px;position:relative}
+.lcard:hover{border-color:var(--teal)}
+.lcard .num{font-weight:900;color:var(--purple-d);font-size:14px}
+.lcard h3{margin:2px 0 4px}
+.lcard p{margin:0;color:var(--muted);font-size:15px}
+.lcard .done{position:absolute;top:12px;right:14px;font-weight:900;color:var(--green-d);display:none}
+.lcard.isdone .done{display:block}
+.lcard .star{color:var(--gold-d);font-weight:900;font-size:13px}
+.cont{margin:16px 0}
+.banner{background:linear-gradient(135deg,var(--teal),var(--blue));color:#fff;border-radius:20px;padding:16px 20px;font-weight:700}
+.banner b{font-weight:900}
+@media (max-width:560px){
+  body{font-size:16px}h1{font-size:27px}
+  .chip .lbl,.top .hl{display:none}
+  .top-in{gap:9px}
+  .intro .mascot{width:64px;height:64px}
+  .unit{padding:14px 14px}
+  .verdict svg{width:36px;height:36px}
+}
+@media print{.top,.gbtn,canvas.conf{display:none}.unit{break-inside:avoid}}
+
+/* course landing + certificate */
+.sec{margin:28px 0 8px}.sec h2{margin-bottom:6px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px}
+.box{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px}
+.box ul{margin:6px 0;padding-left:20px}
+.modh{display:flex;align-items:baseline;gap:10px;margin:26px 0 4px;flex-wrap:wrap}
+.modh h2{margin:0}.modh span{color:var(--muted);font-weight:700;font-size:15px}
+.lcard .mins{color:var(--muted);font-size:13px;font-weight:700;margin-top:6px}
+#certBox{display:none;margin-top:14px;text-align:left}
+#certBox .pass,#certBox .fail{display:none}
+.cert{display:none;margin-top:16px;border:6px double var(--teal);border-radius:20px;padding:28px 24px;text-align:center;background:var(--card)}
+.cert .k{font-size:13px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--purple-d)}
+.cert .cn{font-size:32px;font-weight:900;margin:10px 0}
+.cert .ct{font-size:20px;font-weight:800;color:var(--teal-d)}
+.cert .sig{margin-top:18px;color:var(--muted);font-weight:700}
+.cert .mascot{width:70px;height:70px}
+@media print{body.printcert *{visibility:hidden}body.printcert .cert,body.printcert .cert *{visibility:visible}body.printcert .cert{position:absolute;left:0;top:0;width:100%;display:block}}
+
+/* ---- batch 1: mascot animation ---- */
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+@keyframes wag{0%,100%{transform:rotate(0)}50%{transform:rotate(9deg)}}
+@keyframes hop{0%{transform:translateY(0) rotate(0)}35%{transform:translateY(-12px) rotate(-8deg)}70%{transform:translateY(0) rotate(6deg)}100%{transform:none}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+@keyframes spin{0%{transform:rotate(0) scale(1)}50%{transform:rotate(180deg) scale(1.15)}100%{transform:rotate(360deg) scale(1)}}
+.mascot{animation:floaty 3.2s ease-in-out infinite}
+svg .eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.6s infinite}
+svg .tail{transform-box:fill-box;transform-origin:0 0;animation:wag 2.2s ease-in-out infinite}
+.verdict.ok svg{animation:hop .7s ease-out}
+.verdict.no svg{animation:shake .5s ease-in-out}
+.finish.show .mascot{animation:spin .9s ease-out,floaty 3.2s ease-in-out .9s infinite}
+.buddy{position:fixed;right:14px;bottom:14px;z-index:70;display:flex;align-items:flex-end;gap:6px;transform:translateY(140%);opacity:0;transition:transform .35s cubic-bezier(.2,1.4,.4,1),opacity .2s;pointer-events:none;max-width:min(330px,calc(100vw - 28px))}
+.buddy.show{transform:none;opacity:1}
+.buddy .bm svg{width:72px;height:72px;display:block}
+.buddy.show.m-happy .bm svg{animation:hop .7s ease-out .2s}
+.buddy.show.m-oops .bm svg{animation:shake .5s ease-in-out .2s}
+.buddy.show.m-wow .bm svg{animation:spin .9s ease-out .2s}
+.buddy .bb{background:var(--card);border:2px solid var(--teal);border-radius:16px 16px 4px 16px;padding:8px 12px;font-weight:800;font-size:14px;box-shadow:0 6px 18px rgba(0,0,0,.15)}
+/* ---- drag & sort ---- */
+.grip{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;font-weight:900;color:var(--muted);padding:6px 6px;margin:-4px 2px -4px -4px;border-radius:8px;letter-spacing:-2px;line-height:1}
+.grip:hover{background:var(--soft);color:var(--ink)}
+.ghost{position:fixed;z-index:90;pointer-events:none;opacity:.92;box-shadow:0 10px 26px rgba(0,0,0,.22);transform:rotate(-1.5deg)}
+.dragging{opacity:.35}
+.spile,.scol{border:2px dashed var(--line);border-radius:14px;padding:8px;background:var(--soft);min-width:0}
+.spile{margin:10px 0}
+.scols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:8px}
+.scols.armed .scol{border-color:var(--blue);cursor:pointer}
+.scol .sh,.spile .sh{font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.04em;color:var(--purple-d);margin:0 0 6px 2px}
+.szone{display:flex;flex-direction:column;gap:6px;min-height:34px}
+.spile .szone{flex-direction:row;flex-wrap:wrap}
+.chip2{display:flex;align-items:flex-start;gap:4px;background:var(--card);border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;padding:7px 10px;font-weight:700;font-size:15px;cursor:pointer;min-width:0}
+.spile .chip2{max-width:100%}
+.chip2 .ct{min-width:0;overflow-wrap:anywhere}
+.chip2.sel{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 10%,var(--card))}
+.chip2.ok{border-color:var(--green);background:color-mix(in srgb,var(--green) 12%,var(--card))}
+.chip2.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--card))}
+.fixes .fix{font-size:14px;color:var(--muted);margin:6px 0}
+.olist .oitem .grip{margin-right:0}
+/* ---- make-the-case slide ---- */
+.slide{border:2px solid var(--line);border-left:6px solid var(--gold);border-radius:14px;padding:12px 16px;background:var(--card)}
+.slide .sk{font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:var(--gold-d)}
+.slide p{margin:6px 0}
+@media (max-width:560px){.scols{grid-template-columns:1fr}.scol .szone{min-height:28px}.buddy .bm svg{width:56px;height:56px}.buddy .bb{font-size:13px}.navrow{font-size:14px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---- batch 2: animated visuals (predict, step through, explore) ---- */
+.vz{margin-top:12px;border:2px solid var(--line);border-radius:16px;padding:12px;background:var(--soft)}
+.vz svg.vzs{display:block;width:100%;max-width:480px;margin:0 auto;height:auto;overflow:visible}
+.vz .n{transition:opacity .45s,transform .45s;transform-box:fill-box;transform-origin:center}
+.vz .n.hid{opacity:0;transform:scale(.85);pointer-events:none}
+.vz .n rect,.vz .n circle{fill:var(--card);stroke:var(--line);stroke-width:2;transition:fill .4s,stroke .4s}
+.vz .nl{font:800 13px Nunito,system-ui,sans-serif;fill:var(--ink)}
+.vz .ns{font:600 11px Nunito,system-ui,sans-serif;fill:var(--muted)}
+.vz .n rect.chip{fill:var(--soft);stroke:var(--line);stroke-width:1.5}
+.vz .ct{font:700 11px Nunito,system-ui,sans-serif;fill:var(--ink)}
+.vz .k-group rect.gbox{fill:none;stroke:var(--purple);stroke-width:2;stroke-dasharray:6 5}
+.vz .glab{font:800 11px Nunito,system-ui,sans-serif;fill:var(--purple-d)}
+.vz .llab{font:900 10.5px Nunito,system-ui,sans-serif;fill:var(--purple-d);letter-spacing:.06em}
+.vz .k-dot circle{stroke-width:3}
+.vz .s-ok>rect:first-child,.vz .s-ok circle{stroke:var(--green);fill:color-mix(in srgb,var(--green) 14%,var(--card))}
+.vz .s-warn>rect:first-child,.vz .s-warn circle{stroke:var(--gold-d);fill:color-mix(in srgb,var(--gold) 22%,var(--card))}
+.vz .s-def>rect:first-child,.vz .s-def circle{stroke:var(--red);fill:color-mix(in srgb,var(--red) 15%,var(--card))}
+.vz .k-group.s-warn rect.gbox{stroke:var(--gold-d);fill:color-mix(in srgb,var(--gold) 9%,transparent)}
+.vz .hot>rect:first-child,.vz .hot circle{animation:vzpulse 1.1s ease-in-out 2}
+@keyframes vzpulse{50%{stroke-width:5}}
+.vz .fld{opacity:0;transition:opacity .4s}.vz .fon .fld{opacity:1}
+.vz .n .fld rect{fill:color-mix(in srgb,var(--blue) 14%,var(--card));stroke:var(--blue);stroke-width:1.5}
+.vz .fld text{font:800 10.5px Nunito,system-ui,sans-serif;fill:var(--blue-d)}
+.vz .n .bar rect.trk{fill:var(--line);stroke:none}
+.vz .n .bar rect.fil{fill:var(--gold-d);stroke:none;transform-box:fill-box;transform-origin:left center;transform:scaleX(0);transition:transform 1.6s ease .2s}
+.vz .bar line{stroke:var(--muted);stroke-width:1.5}.vz .bm{font:800 10px Nunito,system-ui,sans-serif;fill:var(--muted)}
+.vz .e{fill:none;stroke:var(--muted);opacity:.5;stroke-width:2;stroke-dasharray:4 4;transition:opacity .4s}
+.vz .e.spun{stroke:var(--purple);opacity:1;stroke-width:3;stroke-dasharray:none;stroke-linecap:round}
+.vz .e.off,.vz .elab.off{opacity:0}
+.vz .elab{font:800 10px Nunito,system-ui,sans-serif;fill:var(--muted);paint-order:stroke;stroke:var(--soft);stroke-width:4px;stroke-linejoin:round;transition:opacity .4s}
+.vz .elab.spun{fill:var(--purple-d)}
+.vz .vd{transition:opacity .3s}.vz .vd.off{opacity:0}
+.vz .vd .vdm{overflow:visible}
+.vz .clk{cursor:pointer}.vz .clk:hover>rect:first-child{stroke:var(--blue)}
+.vz .n.sel>rect:first-child{stroke:var(--blue);stroke-width:3}
+.vz .n:focus{outline:none}.vz .n:focus-visible>rect:first-child{stroke:var(--blue);stroke-width:3}
+.vzcap{background:var(--card);border-radius:12px;padding:10px 14px;margin-top:10px;font-weight:600;min-height:52px}
+.vzcap .vzn{display:block;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;color:var(--purple-d)}
+.vzrow{justify-content:space-between;margin-top:10px}
+.vzdet{margin-top:10px;background:var(--card)}
+@media (max-width:560px){.vz{margin:12px -8px 0;padding:8px 2px}.vzcap,.vzrow,.vzdet{margin-left:6px;margin-right:6px}}
+@media (prefers-color-scheme:dark){.vz .fld text{fill:var(--blue)}}
+
+/* ---- batch 3: licence footer, About button and About page ---- */
+.lic{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;line-height:1.5}
+.lic p{margin:2px 0}.lic .lic-c{font-size:14px;color:var(--ink)}
+.lic a,.aboutline a{color:var(--blue-d);font-weight:800}
+.abtn{text-decoration:none;display:inline-flex;align-items:center}
+.aboutline{font-weight:700}
+.svcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:12px 0}
+.svc{background:var(--card);border:2px solid var(--line);border-bottom-width:5px;border-radius:16px;padding:16px}
+.svc h3{margin:6px 0}.svc p{margin:0 0 10px}
+.svc-i{font-size:28px;line-height:1}
+.svc-l{font-size:14px}.svc-l ul{margin:4px 0 0;padding-left:18px}.svc-l a{color:var(--blue-d);font-weight:700}
+.meet{display:flex;gap:16px;align-items:center}.meet .mascot{flex:0 0 auto;width:90px;height:90px}
+@media (max-width:560px){.meet{flex-direction:column;text-align:center}}
+.abtn .hl{margin-left:4px}.lic a{white-space:nowrap}
+
+/* ---- batch 4: report families (wider map) ---- */
+.famhint{color:var(--muted);font-weight:600}
+.famtabs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.famtab{font:inherit;font-weight:800;font-size:14px;display:inline-flex;gap:6px;align-items:center;border:2px solid var(--line);border-bottom-width:4px;background:var(--card);color:var(--ink);border-radius:12px;padding:6px 10px;cursor:pointer}
+.famtab.seen{border-color:color-mix(in srgb,var(--green) 55%,var(--line))}
+.famtab[aria-selected="true"]{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 10%,var(--card))}
+.famtab .ic{font-size:17px}
+.fampane{background:var(--soft);border:2px solid var(--line);border-radius:16px;padding:14px}
+.famhead{display:flex;gap:10px;align-items:center;margin-bottom:10px}.famhead .ic{font-size:30px}
+.famhead b{display:block;font-size:18px}.famhead small{color:var(--muted);font-weight:600;font-size:14px}
+.famgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.famcard{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px;font-size:15px}
+.famcard.crypto{border-style:dashed;border-color:color-mix(in srgb,var(--gold) 60%,var(--line))}
+.fc-t{font-weight:900;margin-bottom:6px}.fc-coin{margin-right:4px}
+.fc-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.fc-to,.fc-st{font-size:12px;font-weight:800;border-radius:999px;padding:2px 9px;border:1.5px solid var(--line)}
+.fc-to{color:var(--blue-d);background:color-mix(in srgb,var(--blue) 10%,var(--card))}
+.st-now{color:var(--green-d,#2e7d32);background:color-mix(in srgb,var(--green) 14%,var(--card))}
+.st-soon,.st-phase{color:var(--gold-d);background:color-mix(in srgb,var(--gold) 18%,var(--card))}
+.st-paused{color:var(--muted);background:var(--soft)}
+.st-proposed{color:var(--purple-d);background:color-mix(in srgb,var(--purple) 12%,var(--card))}
+.st-course{color:var(--purple-d);background:color-mix(in srgb,var(--purple) 12%,var(--card))}
+.fc-b{line-height:1.45}
+</style></head><body>
+<header class="top"><div class="top-in">
+<a class="home" href="index.html">🧶<span class="hl"> Reg Data School</span></a>
+<div class="pbar" aria-hidden="true"><i></i></div>
+<span class="chip fire" title="Day streak">🔥 <span id="hdrFire">0</span></span>
+<span class="chip xp" title="Total XP">⚡ <span id="hdrXP">0</span><span class="lbl"> XP</span></span>
+<button class="gbtn" id="glBtn" type="button">📖<span class="hl"> Glossary</span></button>
+<a class="gbtn abtn" href="about.html" aria-label="About this course">ⓘ<span class="hl"> About</span></a>
+</div></header>
+<main class="wrap">
+<div class="hero"><div class="eyebrow">Module 1 · The landscape · Lesson 2 of 15 · about 14 min</div>
+<h1>The wider map: what else banks report</h1><p class="byline">Eight families of reports, who collects them, and where credit data fits · with <b>Elizabeth Cecilia</b></p></div>
+<div class="intro"><span id="mIntro"></span><div class="bubble">This course goes deep on credit data, but that’s one family of reports among eight. Before we pull a single thread, let’s see the whole map: what else banks report, and who to.</div></div>
+<div class="goals"><b>Learning objectives. By the end you can:</b><ul><li>Name the eight families of bank reports and the question each one answers</li><li>Say who collects the main reports: supervisor, resolution authority, market regulators, FIU or tax authority</li><li>Place a new product or event, such as crypto custody or a cloud outage, in the right families</li></ul></div>
+<div id="units"></div>
+<section class="unit finish" id="finish" aria-live="polite"><span id="mFin"></span><h2>Lesson complete!</h2>
+<div class="stats"><div class="ds xp"><div class="k">XP</div><div class="v" id="fX">0</div></div>
+<div class="ds acc"><div class="k">Accuracy</div><div class="v" id="fA">0%</div></div>
+<div class="ds fire"><div class="k">Streak</div><div class="v" id="fF">0</div></div></div>
+<a class="big-btn" href="02-role-map.html">Next: Who does regulatory data work: hand-offs and scope</a></section>
+<div class="navrow"><a href="01-regulatory-framework.html">← 1. The regulatory framework: players and purposes</a><a href="index.html">Course home</a><a href="02-role-map.html">3. Who does regulatory data work: hand-offs and scope →</a></div>
+<footer>Facts and dates checked 10 December 2026. The bank is generic and Molenaar Bouw B.V. is fictional.<br>Educational material, not legal or regulatory advice. Always check the current EBA, ECB and DNB texts.<div class="lic"><p class="lic-c"><b>Regulatory Data School</b> · How bank data becomes a regulatory report</p><p>Designed and built by Elizabeth Cecilia with the assistance of Claude.</p><p>© 2026 Elizabeth Cecilia Barnes. Licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="license noopener" target="_blank">CC BY-NC 4.0</a>.</p><p>Elizabeth Cecilia · <a href="https://www.linkedin.com/in/liz-barnes-7365b85" rel="noopener" target="_blank">LinkedIn</a> · <a href="index.html">Course home</a></p></div></footer>
+</main>
+<dialog class="gl" id="gl" aria-label="Glossary"><div class="gl-h"><b>📖 Glossary</b>
+<input type="search" placeholder="Search terms" aria-label="Search glossary"><button class="gbtn x" type="button">Close</button></div>
+<div class="gl-b"><dl></dl></div></dialog>
+<script type="application/json" id="lesson-data">{"id": "01b", "units": [{"type": "text", "tag": "The big picture", "color": "teal", "title": "Credit data is one family among eight", "body": "<p>Every report a bank sends answers a question someone outside the bank is asking: <i>is there enough capital? could it pay out cash in a crisis? is anyone laundering money through it?<\/i> Group the reports by the question and you get eight families.<\/p><p>Each family has its own collectors, its own teams inside the bank and its own data, but they all draw on the same customers, exposures and transactions. Here’s the whole map, and who collects what.<\/p>"}, {"type": "mcq", "tag": "Predict", "color": "purple", "title": "Six hours offline", "prompt": "The bank’s cloud provider is down for six hours and customers can’t log in to online banking. Which report does that trigger?", "options": ["Operational risk losses in COREP", "A DORA major ICT incident report to DNB", "A suspicious transaction report to the AFM", "Nothing: it’s an IT problem"], "answer": 1, "why": "A major [[ICT]] incident has its own fast-track report under [[DORA]]: an initial notification, then intermediate and final reports, to [[DNB]]. Any money it costs may also show up later in operational risk losses, which is why the first answer is tempting."}, {"type": "families", "tag": "The wider map", "color": "teal", "title": "Eight families of reports", "hint": "Open each family. Every card shows who collects the report (→) and its status. 🪙 marks a crypto report.", "families": [{"icon": "🏦", "name": "Capital and credit risk", "short": "Capital & credit", "q": "Does the bank hold enough capital for the risks it takes?", "tiles": [{"t": "COREP: own funds and risk-weighted assets", "to": "ECB/DNB", "sk": "now", "st": "Applies now", "body": "Quarterly templates showing the bank’s capital and its risk-weighted assets for credit, market and operational risk. <b>Why:<\/b> proves the bank holds enough capital for its risks. <b>Owner:<\/b> finance (capital reporting), with risk.", "crypto": false}, {"t": "Large exposures", "to": "ECB/DNB", "sk": "now", "st": "Applies now", "body": "Every exposure to one client or group of connected clients of 10% of [[Tier 1]] capital or more; the limit is 25%. <b>Why:<\/b> stops one borrower’s failure from sinking the bank. <b>Owner:<\/b> credit risk reporting. (The Molenaar group from Lesson 4 is a group of connected clients.)", "crypto": false}, {"t": "Leverage ratio", "to": "ECB/DNB", "sk": "now", "st": "Applies now", "body": "Tier 1 capital divided by total exposures, with no risk weighting; the minimum is 3%. <b>Why:<\/b> a simple backstop in case the risk models are wrong. <b>Owner:<\/b> finance.", "crypto": false}, {"t": "Output floor", "to": "ECB/DNB", "sk": "phase", "st": "Phasing in, 2025–2030", "body": "Banks using their own models must hold at least a set share of the capital the standard approach would require, rising from 50% to 72.5% by 2030. <b>Why:<\/b> limits how far models can lower capital. <b>Owner:<\/b> risk and finance.", "crypto": false}, {"t": "Crypto exposures in COREP", "to": "ECB/DNB", "sk": "now", "st": "Applies now (transitional rules)", "body": "[[CRR3]] Article 501d sets a transitional capital treatment for crypto-assets, and [[COREP]] template C 36.00 reports exposures to tokenised traditional assets, asset-referenced tokens and other crypto-assets. <b>Why:<\/b> keeps the risk visible, and capped, while the full Basel crypto rules are still on their way into EU law. <b>Owner:<\/b> credit or market risk reporting.", "crypto": true}, {"t": "In this course", "to": "ECB/DNB and ECB statistics", "sk": "course", "st": "Lessons 4–10", "body": "[[FINREP]], [[AnaCredit]] (and the [[IReF]] that will replace it), Definition of Default and collateral data. This is the part we go deep on.", "crypto": false}]}, {"icon": "📉", "name": "Market and counterparty risk", "short": "Market risk", "q": "What if prices, rates or a trading counterparty move against the bank?", "tiles": [{"t": "Market risk: the FRTB", "to": "ECB/DNB", "sk": "soon", "st": "Coming 1 January 2027", "body": "New capital rules for the trading book (shares, bonds, derivatives and currencies), replacing the old market risk framework after two delays. Banks have already been reporting the new standardised approach for several years. <b>Why:<\/b> the old rules underestimated trading losses in 2008. <b>Owner:<\/b> market risk, with finance.", "crypto": false}, {"t": "Counterparty credit risk and CVA", "to": "ECB/DNB", "sk": "now", "st": "Applies now", "body": "The risk that a derivatives counterparty defaults before settling (counterparty credit risk), plus capital for swings in its creditworthiness ([[CVA]]). <b>Why:<\/b> many 2008 losses came from counterparties weakening rather than defaulting. <b>Owner:<\/b> market risk or counterparty risk teams.", "crypto": false}, {"t": "Interest rate risk in the banking book (IRRBB)", "to": "ECB/DNB", "sk": "now", "st": "Applies now", "body": "How a change in interest rates would hit the bank’s earnings and the value of its loans and deposits, including a supervisory “outlier test”. <b>Why:<\/b> banks lend long and borrow short, so rate moves can hurt even with no defaults. <b>Owner:<\/b> treasury and [[ALM]].", "crypto": false}]}, {"icon": "💧", "name": "Liquidity and funding", "short": "Liquidity", "q": "Can the bank pay out cash in a crisis, and fund itself next year?", "tiles": [{"t": "LCR", "to": "ECB/DNB", "sk": "now", "st": "Applies now, monthly", "body": "Enough high-quality liquid assets to survive 30 days of stress; the minimum is 100%. <b>Owner:<\/b> treasury, with finance reporting.", "crypto": false}, {"t": "NSFR", "to": "ECB/DNB", "sk": "now", "st": "Applies now, quarterly", "body": "Enough stable funding (deposits, long-term debt) for the next year; the minimum is 100%. <b>Owner:<\/b> treasury and [[ALM]].", "crypto": false}, {"t": "Extra liquidity monitoring metrics (ALMM)", "to": "ECB/DNB", "sk": "now", "st": "Applies now, monthly", "body": "The detail behind the ratios: a maturity ladder, funding concentration by counterparty and product, and the prices the bank pays for funding. <b>Why:<\/b> shows a funding problem building before the ratios break. <b>Owner:<\/b> treasury.", "crypto": false}, {"t": "Asset encumbrance", "to": "ECB/DNB", "sk": "now", "st": "Applies now", "body": "How much of the bank’s assets are already pledged, for example as collateral for repos or covered bonds, and so can’t be sold in a crisis. <b>Owner:<\/b> treasury, with finance.", "crypto": false}, {"t": "Funding plans", "to": "ECB/DNB", "sk": "now", "st": "Applies now, yearly", "body": "The bank’s three-year plan for how it will fund its balance sheet. <b>Owner:<\/b> treasury and finance.", "crypto": false}]}, {"icon": "🛟", "name": "Recovery, resolution and deposit guarantee", "short": "Resolution", "q": "If the bank fails, who absorbs the loss and who gets paid out?", "tiles": [{"t": "Resolution reporting", "to": "SRB, via DNB", "sk": "now", "st": "Applies now, yearly", "body": "Data the Single Resolution Board needs to plan how to wind down or restructure the bank if it fails, starting with a detailed report of who holds which liabilities. <b>Why:<\/b> so a failing bank can be resolved over a weekend without taxpayer money. <b>Owner:<\/b> finance and treasury, with a resolution planning team.", "crypto": false}, {"t": "MREL", "to": "SRB and DNB", "sk": "now", "st": "Applies now", "body": "The minimum amount of capital and debt that can be written down or converted into shares (“bailed in”) if the bank fails, reported against the bank’s target. <b>Why:<\/b> investors, not taxpayers, absorb the losses. <b>Owner:<\/b> treasury and finance.", "crypto": false}, {"t": "Recovery plan", "to": "ECB/DNB", "sk": "now", "st": "Applies now, yearly", "body": "The bank’s own playbook for a severe crisis: early-warning indicators and the steps it would take, such as selling a business or raising capital. <b>Why:<\/b> so the bank can save itself before resolution is needed. <b>Owner:<\/b> risk and finance.", "crypto": false}, {"t": "DGS Single Customer View", "to": "DNB", "sk": "now", "st": "Applies now", "body": "The depositor file [[DNB]] uses to pay out up to €100,000 per depositor per bank. <b>Owner:<\/b> finance and customer data teams. (Covered in Lesson 1.)", "crypto": false}]}, {"icon": "🏛️", "name": "Markets and conduct", "short": "Markets & conduct", "q": "Are the bank’s trades fair, transparent and free of market abuse?", "tiles": [{"t": "MiFIR transaction reporting", "to": "AFM", "sk": "now", "st": "Applies now", "body": "Every trade in financial instruments, reported by the end of the next working day. <b>Why:<\/b> market abuse surveillance. <b>Owner:<\/b> markets operations or a transaction reporting team.", "crypto": false}, {"t": "EMIR", "to": "a trade repository", "sk": "now", "st": "Applies now", "body": "Both sides of every derivative contract, reported by the end of the next working day. <b>Why:<\/b> monitoring systemic risk in derivatives. <b>Owner:<\/b> markets or treasury operations.", "crypto": false}, {"t": "SFTR", "to": "a trade repository", "sk": "now", "st": "Applies now", "body": "Repos, securities lending, buy-sell-backs and margin lending, reported by the end of the next working day. <b>Why:<\/b> transparency of collateral flows and “shadow banking”. <b>Owner:<\/b> treasury, securities finance or operations.", "crypto": false}, {"t": "REMIT", "to": "ACER", "sk": "now", "st": "Applies now", "body": "Wholesale power and gas trades, usually sent through a registered reporting mechanism. [[REMIT]] II tightened the rules in 2024. <b>Why:<\/b> market abuse surveillance in energy markets. <b>Owner:<\/b> commodities trading operations.", "crypto": false}, {"t": "Suspicious transaction and order reports (STORs)", "to": "AFM", "sk": "now", "st": "Applies now", "body": "When the bank suspects insider dealing or market manipulation in an order or trade, it reports it without delay. <b>Why:<\/b> the market abuse rules ([[MAR]]) make banks the first line of detection. <b>Owner:<\/b> compliance or market surveillance.", "crypto": false}, {"t": "MiCA", "to": "AFM and DNB", "sk": "now", "st": "Applies now", "body": "The EU’s crypto markets rules. A bank that offers crypto services (custody, trading) can do so by notifying its supervisor instead of getting a separate licence, and issuers of stablecoins report to their supervisor. <b>Why:<\/b> consumer [[Protection|protection]] and market integrity in crypto. <b>Owner:<\/b> the business line offering the service, with compliance.", "crypto": true}]}, {"icon": "🕵️", "name": "Financial crime and tax", "short": "Crime & tax", "q": "Who are the bank’s customers, and what is their money doing?", "tiles": [{"t": "Unusual transactions", "to": "FIU-Nederland", "sk": "now", "st": "Applies now; EU rulebook from 10 July 2027", "body": "Under the Dutch [[Wwft]], banks report unusual transactions to the [[FIU]]. From 10 July 2027, one EU anti-money laundering rulebook ([[AMLR]]) replaces national rules, and the new EU authority [[AMLA]] starts supervising the riskiest cross-border firms directly from 2028. <b>Why:<\/b> fighting money laundering and terrorist financing. <b>Owner:<\/b> compliance and financial economic crime ([[FEC]]) teams. <b>Deeper:<\/b> [[FEC]] Agent School, a companion course on AI in financial crime: <i>coming soon<\/i>.", "crypto": false}, {"t": "Sanctions reports", "to": "DNB", "sk": "now", "st": "Applies now", "body": "Banks must freeze the assets of anyone on a sanctions list and report every real hit to [[DNB]] without delay. For the Russia sanctions, banks also send DNB a quarterly report on frozen assets, even when they hold none. <b>Why:<\/b> sanctions only work if banks enforce them. <b>Owner:<\/b> compliance or a sanctions team.", "crypto": false}, {"t": "FATCA and CRS", "to": "the Dutch tax authority", "sk": "now", "st": "Applies now; CRS updated 1 January 2026", "body": "Yearly reports on accounts held by US persons ([[FATCA]]) and by residents of other countries ([[CRS]]), shared with their tax authorities. An updated [[CRS]] applies from 2026. <b>Why:<\/b> stops people hiding money from tax offshore. <b>Owner:<\/b> tax operations, with client data teams.", "crypto": false}, {"t": "DAC8: crypto tax reporting", "to": "the Dutch tax authority", "sk": "now", "st": "Applies now; first reports 2027", "body": "Crypto service providers report their customers’ crypto transactions to the tax authorities, which share them across the EU. The first reports are due between 1 January and 30 September 2027. <b>Why:<\/b> crypto gains were a gap in tax transparency. <b>Owner:<\/b> tax operations. (The crypto counterpart of [[CRS]].)", "crypto": true}, {"t": "Payment fraud statistics", "to": "DNB", "sk": "now", "st": "Applies now, twice a year", "body": "Payment transactions and the fraudulent ones among them, broken down by payment type (cards, credit transfers, direct debits and more), reported every six months under the EU payment services rules ([[PSD2]]). DNB passes the totals on to the [[EBA]] and the [[ECB]]. <b>Why:<\/b> shows fraud trends and whether strong customer authentication is working. <b>Owner:<\/b> payments operations, with fraud teams.", "crypto": false}]}, {"icon": "🛡️", "name": "Operational resilience and cyber", "short": "Resilience & cyber", "q": "What if the bank’s systems, suppliers or people fail?", "tiles": [{"t": "DORA major ICT incident reports", "to": "DNB", "sk": "now", "st": "Applies now", "body": "When an IT problem or cyber attack seriously disrupts a critical service, the bank sends an initial notification, an intermediate report and a final report within fixed deadlines, through MyDNB. Banks also in scope of [[NIS2]] report to the [[NCSC]] as well. <b>Why:<\/b> supervisors need to see trouble spreading across the sector quickly. <b>Owner:<\/b> IT risk or the security operations team, with operational risk.", "crypto": false}, {"t": "DORA register of information", "to": "DNB", "sk": "now", "st": "Applies now, yearly", "body": "A register of every contract with an outside [[ICT]] provider (cloud, software, data centres), including subcontractors and which critical functions depend on them. The 2026 register was due by 20 March, as an xBRL-CSV file. <b>Why:<\/b> shows supervisors where the whole sector depends on the same few providers. <b>Owner:<\/b> procurement or vendor management, with IT risk. It’s a data-quality job in its own right: banks keep getting validation errors.", "crypto": false}, {"t": "Operational risk losses", "to": "ECB/DNB", "sk": "now", "st": "Applies now", "body": "Losses from failed processes, people, systems or outside events, such as fraud, fines, outages or a misreported return, with large losses reported in [[COREP]]. <b>Why:<\/b> operational risk needs capital too, and the loss history shows where controls fail. <b>Owner:<\/b> operational risk management.", "crypto": false}]}, {"icon": "🌱", "name": "Sustainability, exercises and disclosure", "short": "ESG & disclosure", "q": "What does the bank tell the public, and how does it do in a stress test?", "tiles": [{"t": "Pillar 3 disclosures, including ESG", "to": "published", "sk": "now", "st": "Applies now; ESG part simplified in 2026", "body": "The bank’s public report on its risks and capital, including climate and other [[ESG]] risks. The [[EBA]] updated the [[Pillar 3]] [[ESG]] requirements in June 2026 as part of its simplification effort. <b>Why:<\/b> market discipline, since investors can compare banks. <b>Owner:<\/b> finance and risk reporting, with sustainability teams.", "crypto": false}, {"t": "ESG supervisory reporting", "to": "ECB/DNB", "sk": "proposed", "st": "Proposed", "body": "Planned [[EBA]] templates for reporting [[ESG]] and climate risk data to supervisors, designed to line up with the Pillar 3 ESG disclosures so banks report the same data once. <b>Why:<\/b> supervisors want climate risk data in the same structured form as other risks. <b>Owner:<\/b> risk and sustainability reporting, with finance.", "crypto": false}, {"t": "EU Taxonomy and the green asset ratio", "to": "published", "sk": "paused", "st": "Paused for 2025 and 2026", "body": "The share of a bank’s lending that funds activities the EU counts as environmentally sustainable. Mandatory Taxonomy disclosures for banks are suspended for financial years 2025 and 2026. <b>Why:<\/b> to steer money towards green activities, which is now being rethought. <b>Owner:<\/b> sustainability reporting, with finance.", "crypto": false}, {"t": "EBA stress test", "to": "EBA and ECB", "sk": "now", "st": "Every two years", "body": "Large banks project their capital under an adverse scenario using very detailed templates. The 2025 exercise covered 64 banks from 17 countries and 75% of EU banking assets. <b>Why:<\/b> tests whether banks would survive a severe downturn. <b>Owner:<\/b> risk, with finance.", "crypto": false}, {"t": "EBA transparency exercise", "to": "published by the EBA", "sk": "now", "st": "Yearly", "body": "The EBA publishes comparable bank-by-bank figures built from supervisory reports the banks already submit, alongside banks’ own Pillar 3 disclosures. <b>Why:<\/b> consistent, comparable information on EU banks for the market. <b>Owner:<\/b> finance reporting, which checks its figures before publication.", "crypto": false}]}]}, {"type": "viz", "tag": "Predict, then watch", "color": "purple", "title": "The map around the bank", "prompt": "The bank launches crypto custody for its clients. Which families does that touch?", "options": ["One: a dedicated crypto family", "Three: capital (crypto exposures in COREP), markets and conduct (MiCA) and tax (DAC8)", "Only operational resilience and cyber", "None: crypto isn’t regulated in the EU"], "answer": 1, "why": "Crypto doesn’t get a family of its own. Each crypto report sits where its subject belongs: the capital charge with capital, the conduct rules with markets, the tax reporting with tax. One new service, three families, three different teams.", "alt": "The bank in the middle with eight report families around it and the authority that collects each one.", "view": [360, 410], "explore": "Now explore: tap any family to see what it covers.", "nodes": [{"id": "bank", "x": 138, "y": 178, "w": 84, "h": 70, "label": "The\nbank", "sub": "one set of\ndata", "ty": 20, "info": "One bank, eight families of reports, and many of them draw on the same party, exposure and transaction data. That’s why clean shared [[Data product|data products]] pay off."}, {"id": "cap", "x": 2, "y": 30, "w": 112, "h": 84, "label": "Capital &\ncredit risk", "sub": "ECB / DNB", "info": "[[COREP]] own funds and [[RWA]], large exposures, leverage, the [[Output floor|output floor]] and crypto exposures, plus the reports this course goes deep on: [[FINREP]], [[AnaCredit]], Definition of Default and collateral.", "field": "🪙 crypto"}, {"id": "mkt", "x": 2, "y": 124, "w": 112, "h": 84, "label": "Market &\ncounterparty", "sub": "ECB / DNB", "info": "The [[FRTB]] (from 1 January 2027), counterparty credit risk and [[CVA]], and interest rate risk in the banking book."}, {"id": "liq", "x": 2, "y": 218, "w": 112, "h": 84, "label": "Liquidity &\nfunding", "sub": "ECB / DNB", "info": "[[LCR]], [[NSFR]], the extra liquidity monitoring metrics, asset encumbrance and funding plans."}, {"id": "res", "x": 2, "y": 312, "w": 112, "h": 84, "label": "Recovery &\nresolution", "sub": "SRB · DNB", "info": "Resolution reporting and [[MREL]] for the [[SRB]], the recovery plan, and the [[DGS]] Single Customer View."}, {"id": "mc", "x": 246, "y": 30, "w": 112, "h": 84, "label": "Markets &\nconduct", "sub": "AFM · TRs · ACER", "info": "[[MiFIR]], [[EMIR]], [[SFTR]], [[REMIT]], suspicious transaction and order reports, and [[MiCA]] for crypto services.", "field": "🪙 crypto"}, {"id": "fct", "x": 246, "y": 124, "w": 112, "h": 84, "label": "Financial\ncrime & tax", "sub": "FIU · DNB · tax", "info": "Unusual transactions to the [[FIU]], sanctions reports to DNB, [[FATCA]] and CRS, [[DAC8]] crypto tax reporting, and payment fraud statistics.", "field": "🪙 crypto"}, {"id": "cyb", "x": 246, "y": 218, "w": 112, "h": 84, "label": "Resilience\n& cyber", "sub": "DNB · NCSC", "info": "[[DORA]] major [[ICT]] incident reports, the DORA register of information, and operational risk losses."}, {"id": "dis", "x": 246, "y": 312, "w": 112, "h": 84, "label": "ESG &\ndisclosure", "sub": "public · EBA", "info": "Pillar 3 including ESG, proposed ESG supervisory reporting, the EU Taxonomy (paused), the EBA stress test and the transparency exercise."}], "edges": [{"id": "e_cap", "h": true, "to": "cap", "fy": -27, "from": "bank"}, {"id": "e_mkt", "h": true, "to": "mkt", "fy": -9, "from": "bank"}, {"id": "e_liq", "h": true, "to": "liq", "fy": 9, "from": "bank"}, {"id": "e_res", "h": true, "to": "res", "fy": 27, "from": "bank"}, {"id": "e_mc", "h": true, "to": "mc", "fy": -27, "from": "bank"}, {"id": "e_fct", "h": true, "to": "fct", "fy": -9, "from": "bank"}, {"id": "e_cyb", "h": true, "to": "cyb", "fy": 9, "from": "bank"}, {"id": "e_dis", "h": true, "to": "dis", "fy": 27, "from": "bank"}], "steps": [{"at": "bank", "set": {"bank": "ok"}, "hot": ["bank"], "cap": "**The bank in the middle.** Each family around it asks the bank a different question, and has its own collectors."}, {"go": ["e_cap"], "at": "cap", "spin": ["e_cap", "e_mkt", "e_liq"], "set": {"cap": "ok", "mkt": "ok", "liq": "ok"}, "hot": ["cap", "mkt", "liq"], "cap": "**Prudential.** Capital, market risk and liquidity all go to the supervisor, [[ECB]] Banking Supervision with DNB, in EBA templates. This course lives in the top one."}, {"go": ["e_res"], "at": "res", "spin": ["e_res"], "set": {"res": "ok"}, "hot": ["res"], "cap": "**Resolution.** The [[SRB]], with DNB, plans for the bank failing; DNB also runs the deposit guarantee."}, {"go": ["e_mc"], "at": "mc", "spin": ["e_mc"], "set": {"mc": "ok"}, "hot": ["mc"], "cap": "**Markets and conduct.** The [[AFM]], trade repositories registered with [[ESMA]], and [[ACER]] for energy trades."}, {"go": ["e_fct"], "at": "fct", "spin": ["e_fct"], "set": {"fct": "ok"}, "hot": ["fct"], "cap": "**Financial crime and tax.** The [[FIU]] for unusual transactions, DNB for sanctions and fraud statistics, and the tax authority for [[FATCA]], CRS and [[DAC8]]."}, {"go": ["e_cyb"], "at": "cyb", "spin": ["e_cyb"], "set": {"cyb": "ok"}, "hot": ["cyb"], "cap": "**Resilience and cyber.** DNB for [[DORA]], and the [[NCSC]] as well for banks in scope of [[NIS2]]."}, {"go": ["e_dis"], "at": "dis", "spin": ["e_dis"], "set": {"dis": "ok"}, "hot": ["dis"], "cap": "**Disclosure.** The public and investors, and the EBA, which publishes bank-by-bank figures."}, {"at": "bank", "fields": ["cap", "mc", "fct"], "set": {"cap": "warn", "mc": "warn", "fct": "warn"}, "hot": ["cap", "mc", "fct"], "cap": "**And crypto?** No family of its own: the capital template, [[MiCA]] and [[DAC8]] each sit where their subject belongs. One new crypto service, three families, three teams."}]}, {"type": "sort", "tag": "Sort it", "color": "blue", "title": "Which family?", "buckets": ["Capital and credit risk", "Markets and conduct", "Financial crime and tax", "Operational resilience and cyber"], "items": [["Leverage ratio", 0], ["Crypto exposures (COREP C 36.00)", 0, "A capital charge, so it sits with capital, even though it’s about crypto."], ["SFTR", 1], ["MiCA", 1, "Crypto conduct rules: who may offer crypto services, and how."], ["A sanctions hit", 2], ["DAC8", 2, "Crypto tax reporting, the crypto counterpart of CRS."], ["DORA register of information", 3], ["An operational risk loss", 3]], "why": "Group by the question the report answers, not by the product. Crypto turns up in three columns because each crypto report answers a different question."}, {"type": "mcq", "tag": "Check", "color": "blue", "title": "Which regime?", "prompt": "The bank lends securities to a hedge fund against cash collateral. Which report captures that transaction?", "options": ["AnaCredit", "SFTR, to a trade repository", "MiFIR, to the AFM", "The DGS Single Customer View"], "answer": 1, "why": "Securities lending is a securities financing transaction, so it’s reported under [[SFTR]] to a [[Trade repository|trade repository]]. Different family, different team, same need for clean party and collateral data."}, {"type": "recap", "tag": "Recap", "color": "green", "title": "Thread ends to remember", "cards": [["Eight families", "Capital, market risk, liquidity, resolution, markets and conduct, crime and tax, resilience and cyber, ESG and disclosure."], ["Group by the question", "Each report answers one question. The product doesn’t decide the family."], ["Know the collector", "Supervisor, [[SRB]], [[AFM]], trade repository, [[ACER]], FIU, DNB or the tax authority."], ["Crypto is everywhere", "Capital template, [[MiCA]] and DAC8: three families, three teams."], ["Dates move", "[[FRTB]] from 2027, the EU AML rulebook from July 2027, Taxonomy paused. Check the status before you rely on it."]]}], "assessment": false}</script>
+<script type="application/json" id="glossary-data">{"Data product": {"def": "A dataset run like a product: it has a named owner, agreed definitions, a quality standard, known consumers and documented lineage. Definition of Default, Collateral Data and Customer & Party Data are three of them.", "deeper": "Lesson 3: Who does regulatory data work: hand-offs and scope"}, "DoD": {"full": "Definition of Default", "def": "The prudential rule for when an obligor counts as defaulted: material amounts more than 90 days past due, or unlikely to pay. Set in CRR Article 178 and detailed in the EBA guidelines.", "deeper": "Lesson 6: Definition of Default: the rules"}, "CRR": {"full": "Capital Requirements Regulation", "def": "Regulation (EU) No 575/2013, the EU rulebook for bank capital. CRR3 (Regulation (EU) 2024/1623) is the Basel III completion update."}, "CRR3": {"full": "CRR3", "def": "Regulation (EU) 2024/1623, the amendment that completes Basel III in the EU. Among other things it told the EBA to review the default guidelines."}, "EBA": {"full": "European Banking Authority", "def": "The EU agency that writes technical standards and guidelines for banks, including the reporting ITS behind FINREP and COREP."}, "ECB": {"full": "European Central Bank", "def": "Runs AnaCredit and other statistical collections, and supervises significant banks through the SSM."}, "DNB": {"full": "De Nederlandsche Bank", "def": "The Dutch central bank. It collects AnaCredit and supervisory reports from Dutch banks."}, "UTP": {"full": "Unlikeliness to pay", "def": "The second route into default: the bank judges the obligor unlikely to pay in full without realising collateral, whatever the days past due. Indicators include bankruptcy, a sale of the credit at a material loss and forbearance with a material loss.", "deeper": "Lesson 6: Definition of Default: the rules"}, "DPD": {"full": "Days past due", "def": "How long a payment has been overdue. For default purposes the clock only counts while the past-due amount is material."}, "Materiality threshold": {"def": "The two tests a past-due amount must both fail before the default counter runs: an absolute limit (€100 retail, €500 non-retail at ECB-supervised banks) and a relative limit (1% of on-balance exposure).", "deeper": "Lesson 6: Definition of Default: the rules"}, "Probation": {"def": "The cure period after default before an obligor can go back to non-defaulted status. At least three months, and one year for forborne exposures.", "deeper": "Lesson 6: Definition of Default: the rules"}, "Forbearance": {"def": "A concession to a borrower in financial difficulty, such as a payment holiday or a lower rate. The amended EBA guidelines refer to forbearance where they used to say ‘distressed restructuring’."}, "NPV loss": {"full": "Net present value loss", "def": "How much a restructuring reduces the value of what the borrower owes. If it is more than 1%, the obligor is in default. The EBA kept the 1% in its 2026 review."}, "NPE": {"full": "Non-performing exposure", "def": "A FINREP concept from CRR Article 47a: defaulted, impaired or more than 90 days past due. Close to default, but not always identical.", "deeper": "Lesson 8: Default downstream: provisions, write-offs, FINREP"}, "Stage 3": {"full": "IFRS 9 Stage 3", "def": "The accounting bucket for credit-impaired assets, with lifetime expected credit losses. Most banks align it with default, and they document any differences."}, "Obligor": {"def": "The borrower whose default status is being assessed. For non-retail, default is judged per obligor, so all of its facilities go into default together."}, "Contagion": {"def": "When one facility’s default pulls other exposures into default: all exposures of a non-retail obligor, and sometimes joint or connected borrowers."}, "LEI": {"full": "Legal Entity Identifier", "def": "A 20-character global ID for legal entities (ISO 17442). It is the best key to join party data across reports."}, "KvK number": {"full": "Kamer van Koophandel number", "def": "The Dutch Chamber of Commerce registration number. In the Netherlands it is a common national identifier for companies."}, "RIAD": {"full": "Register of Institutions and Affiliates Data", "def": "The ECB’s register of counterparties. AnaCredit counterparty reference data feeds it and is matched against it."}, "NACE": {"def": "The EU classification of economic activities, for example F41 Construction of buildings. It is reported for counterparties in AnaCredit and FINREP."}, "Institutional sector": {"def": "The ESA 2010 sector of a counterparty, such as non-financial corporation, household or credit institution. FINREP and AnaCredit break exposures down by it."}, "GCC": {"full": "Group of connected clients", "def": "Clients linked by control or economic dependence so that one’s trouble hits the others. COREP large exposures adds up exposures to the whole group.", "deeper": "Lesson 4: Customer & Party Data: consuming it well"}, "Golden source": {"def": "The one system everyone agrees is the master for a data element. Other systems copy from it and never overwrite it."}, "Protection": {"def": "Anything that secures a credit: physical collateral like property, financial collateral like cash or securities, or a guarantee. AnaCredit calls it ‘protection received’.", "deeper": "Lesson 7: Collateral: NCV, LTV and the consumption view"}, "LTV": {"full": "Loan-to-value", "def": "Exposure divided by the value of the collateral. 80% LTV means the loan is 80% of the property value."}, "Haircut": {"def": "A percentage cut to a collateral value to allow for price falls, forced-sale discounts or currency risk."}, "CRM": {"full": "Credit risk mitigation", "def": "The COREP rules for how eligible collateral and guarantees lower capital requirements. Not all collateral is eligible."}, "Carrying amount": {"def": "The balance-sheet value of a loan after impairment. FINREP F 13 caps the collateral shown against a loan at this amount."}, "AnaCredit": {"full": "Analytical Credit Datasets", "def": "The ECB’s loan-by-loan data collection (Regulation ECB/2016/867) on credits to legal entities, for debtors with commitments of €25,000 or more. Dutch banks report it to DNB.", "deeper": "Lesson 9: AnaCredit and loan tapes"}, "IReF": {"full": "Integrated Reporting Framework", "def": "The ECB plan to merge AnaCredit, BSI, MIR and SHS into one statistical framework. The pilot is planned from April 2030 and Stage 1 reporting from April 2031.", "deeper": "Lesson 9: AnaCredit and loan tapes"}, "FINREP": {"full": "Financial reporting", "def": "EBA supervisory templates for financial information, such as balance sheet, P&L, non-performing and forborne exposures, and collateral received. Mostly quarterly.", "deeper": "Lesson 8: Default downstream: provisions, write-offs, FINREP"}, "COREP": {"full": "Common reporting", "def": "EBA supervisory templates on own funds and capital requirements: credit risk under SA and IRB, large exposures, leverage and liquidity.", "deeper": "Lesson 2: The wider map: what else banks report"}, "ITS": {"full": "Implementing Technical Standards", "def": "Binding EU standards. The reporting ITS fix the FINREP and COREP templates and instructions."}, "DPM": {"full": "Data Point Model", "def": "The EBA’s dictionary of every reportable data point and its meaning. Framework 4.2 completed the move to DPM 2.0, a semantic, metadata-driven model."}, "Validation rule": {"def": "A published check inside or across templates, for example ‘total of breakdown = total’. Breaking one can block or flag a submission."}, "SA": {"full": "Standardised Approach", "def": "Credit risk capital using regulatory risk weights by exposure class. It is reported in COREP C 07, where ‘exposures in default’ is its own class."}, "IRB": {"full": "Internal Ratings-Based approach", "def": "Credit risk capital using the bank’s own PD and LGD models. Defaulted exposures have PD = 100%. It is reported in COREP C 08."}, "RWA": {"full": "Risk-weighted assets", "def": "Exposures weighted for risk. Capital requirements are a percentage of RWA."}, "BCBS 239": {"def": "The Basel Committee’s 2013 principles for risk data aggregation and risk reporting: governance, accuracy, completeness, timeliness and adaptability. The ECB set out its expectations in a 2024 guide.", "deeper": "Lesson 12: Discrepancies, business rules and acceptance criteria"}, "Lineage": {"def": "The documented path a number takes from source system to report cell, including every transformation and control on the way.", "deeper": "Lesson 10: Traceability: report to data product"}, "Data contract": {"def": "An agreement between a data producer and its consumers on schema, definitions, quality thresholds and delivery times."}, "Reporting agent": {"def": "In AnaCredit, the bank entity that sends the report."}, "Observed agent": {"def": "In AnaCredit, the branch or head office whose loans are being reported, including foreign branches."}, "JBRC": {"full": "Joint Bank Reporting Committee", "def": "A forum of the ECB, EBA, SRB and banks working towards ‘define once, report once’."}, "BIRD": {"full": "Banks’ Integrated Reporting Dictionary", "def": "A voluntary, ECB-supported input data model and transformation rules that banks can use to produce reports consistently."}, "Schakel": {"def": "Dutch for ‘link’ or ‘connector’: the role between Business, Data, Risk and IT."}, "Basel Committee": {"full": "Basel Committee on Banking Supervision (BCBS)", "def": "The global standard-setter for bank regulation (Basel III, BCBS 239). Its standards become EU law through the CRR and CRD."}, "SSM": {"full": "Single Supervisory Mechanism", "def": "ECB Banking Supervision. It supervises significant euro-area banks directly through Joint Supervisory Teams, with national supervisors such as DNB."}, "JST": {"full": "Joint Supervisory Team", "def": "The ECB and national supervisors who supervise one significant bank day to day."}, "SRB": {"full": "Single Resolution Board", "def": "The EU authority that plans and carries out the resolution of significant banks in the banking union. It collects resolution reporting."}, "NRA": {"full": "National resolution authority", "def": "In the Netherlands that is DNB. It works with the SRB and handles resolution for smaller banks."}, "AFM": {"full": "Autoriteit Financiële Markten", "def": "The Dutch conduct supervisor: how banks treat customers and behave in markets. It does not handle prudential reporting."}, "DGS": {"full": "Deposit Guarantee Scheme", "def": "Protects depositors up to €100,000 per person per bank. In the Netherlands DNB administers it and pays out within seven working days, funded by the banks’ ex-ante Deposit Guarantee Fund.", "deeper": "Lesson 1: The regulatory framework: players and purposes"}, "SCV": {"full": "Single Customer View (IKB, Individueel Klantbeeld)", "def": "A standard file listing all deposits per depositor, with eligibility markings. DNB uses it to calculate and pay DGS compensation fast. It is a party-data product in disguise.", "deeper": "Lesson 1: The regulatory framework: players and purposes"}, "Pillar 3": {"def": "Public disclosures of a bank’s risks and capital, so that markets can judge it. Largely built from the same data as COREP and FINREP."}, "Wft": {"full": "Wet op het financieel toezicht", "def": "The Dutch Financial Supervision Act. DGS and many national rules hang off it."}, "BRRD": {"full": "Bank Recovery and Resolution Directive", "def": "The EU rulebook for recovery and resolution planning. Resolution reporting comes from it."}, "NCV": {"full": "Net collateral value", "def": "What the collateral is really worth to the bank: market value, minus haircuts, minus claims of other lenders ranking ahead. Check the bank’s own definition, as details vary.", "deeper": "Lesson 7: Collateral: NCV, LTV and the consumption view"}, "Consumption view": {"def": "An agreed, documented subset of a data product shaped for specific consumers, such as Finance & Risk reporting: the attributes, grain, definitions and refresh they can rely on."}, "Grain": {"def": "The level of detail of one row: per account, per facility, per instrument, per obligor or per group. Most reporting gaps are grain mismatches."}, "Loan tape": {"def": "A loan-level dataset with one row per loan and many attributes. Regulatory loan tapes in the Netherlands include DNB’s quarterly residential (RRE) and commercial (CRE) real estate reports; others serve securitisation, collateral pools or NPL sales.", "deeper": "Lesson 9: AnaCredit and loan tapes"}, "RRE": {"full": "Residential real estate reporting", "def": "DNB’s quarterly loan-level collection on residential mortgages extended by banks, specified in a logical data model and data delivery agreement."}, "CRE": {"full": "Commercial real estate reporting", "def": "DNB’s quarterly loan-level collection on banks’ commercial real estate portfolios, introduced in 2019."}, "Synthetic data": {"def": "Made-up records built to test specific scenarios, such as a borrower on day 90 against day 91, with no real customer data. It covers edge cases that production data may not contain.", "deeper": "Lesson 11: Synthetic data testing and the DoD test plan"}, "Acceptance criteria": {"def": "Testable conditions that must be true for a requirement to count as delivered, often written as Given / When / Then."}, "Business rule": {"def": "A precise statement of how data must behave or be derived, for example ‘a non-retail obligor in default has all facilities in default’."}, "Write-off": {"def": "Removing all or part of a loan from the balance sheet when there is no reasonable expectation of recovery. It reduces both the gross carrying amount and the allowance."}, "Allowance": {"full": "Loss allowance / provision", "def": "The expected credit loss amount set aside against loans. Under IFRS 9 it is 12-month ECL in Stage 1 and lifetime ECL in Stages 2 and 3."}, "ECL": {"full": "Expected credit loss", "def": "The IFRS 9 impairment measure: probability-weighted loss over 12 months or the lifetime of the loan."}, "PD": {"full": "Probability of default", "def": "The chance an obligor defaults within a year. Internal ratings map to PD bands on a master scale; a defaulted obligor has PD = 100%."}, "Rating": {"def": "An internal grade of an obligor’s creditworthiness on the bank’s master scale, with a rating date, model and any override. Defaulted obligors carry a default grade.", "deeper": "Lesson 5: Obligor data, ratings and financial statements"}, "Power BI": {"def": "Microsoft’s reporting and analysis tool. Useful for profiling test data, comparing source against report, and showing test evidence."}, "Test plan": {"def": "An agreed document of scope, test cases, data, environments, roles, entry and exit criteria, and how defects are handled.", "deeper": "Lesson 11: Synthetic data testing and the DoD test plan"}, "ESMA": {"full": "European Securities and Markets Authority", "def": "The EU securities markets authority. It registers and supervises trade repositories and sets standards for MiFIR, EMIR and SFTR reporting."}, "MiFIR": {"full": "Markets in Financial Instruments Regulation", "def": "Requires investment firms and banks to report transactions in financial instruments to their national competent authority (the AFM in the Netherlands), for market abuse surveillance.", "deeper": "Lesson 2: The wider map: what else banks report"}, "EMIR": {"full": "European Market Infrastructure Regulation", "def": "Requires both counterparties to report derivative contracts to a trade repository, for systemic risk monitoring.", "deeper": "Lesson 2: The wider map: what else banks report"}, "SFTR": {"full": "Securities Financing Transactions Regulation", "def": "Requires securities financing transactions (repos, securities lending, buy-sell-backs, margin lending) to be reported to a trade repository.", "deeper": "Lesson 2: The wider map: what else banks report"}, "SFT": {"full": "Securities financing transaction", "def": "A transaction where securities are used to borrow cash or other securities: repos, securities lending, buy-sell-backs and margin lending.", "deeper": "Lesson 2: The wider map: what else banks report"}, "Trade repository": {"def": "A central data store, registered with ESMA, that collects derivative (EMIR) and securities financing (SFTR) reports and gives supervisors access to them."}, "FIU": {"full": "Financial Intelligence Unit (FIU-Nederland)", "def": "Receives and analyses unusual-transaction reports from banks and other institutions under the Dutch Wwft."}, "LCR": {"full": "Liquidity Coverage Ratio", "def": "Requires enough high-quality liquid assets to survive a 30-day stress. Reported in COREP."}, "NSFR": {"full": "Net Stable Funding Ratio", "def": "Requires enough stable funding to support assets over a one-year horizon. Reported in COREP."}, "REMIT": {"full": "Regulation on Wholesale Energy Market Integrity and Transparency", "def": "Requires reporting of wholesale power and gas transactions to ACER, the EU energy regulators’ agency, for market abuse surveillance."}, "EUC": {"full": "End-user computing", "def": "Business-built tools such as spreadsheets, Access databases and desktop BI files that sit inside a reporting process. Often undocumented, and a common source of hidden manual steps.", "deeper": "Lesson 3: Who does regulatory data work: hand-offs and scope"}, "Medallion architecture": {"def": "Organising data in layers: bronze (raw, as delivered), silver (cleaned and conformed) and gold (report-ready), so every report number can be traced back.", "deeper": "Lesson 3: Who does regulatory data work: hand-offs and scope"}, "Semantic layer": {"def": "A shared model of business definitions and measures, such as a Power BI dataset, that reports read from, so each report doesn’t re-implement the logic."}, "NPV": {"full": "Net present value", "def": "Today’s value of a stream of future payments, discounted at an interest rate. A restructuring that cuts what the borrower owes by more than 1% in NPV terms means default (see NPV loss).", "deeper": "Lesson 6: Definition of Default: the rules"}, "IFRS 9": {"full": "IFRS 9 Financial Instruments", "def": "The accounting standard for classifying and measuring loans and other financial instruments, including expected credit loss impairment in three stages.", "deeper": "Lesson 8: Default downstream: provisions, write-offs, FINREP"}, "IFRS 18": {"full": "IFRS 18 Presentation and Disclosure in Financial Statements", "def": "The IASB standard that replaces IAS 1 for annual periods from 1 January 2027. It restructures the income statement, so the FINREP templates are being updated for it."}, "ESG": {"full": "Environmental, social and governance", "def": "Sustainability factors. Banks disclose ESG risks, including climate risk, in their Pillar 3 reports."}, "CRD": {"full": "Capital Requirements Directive", "def": "Directive 2013/36/EU, the companion to the CRR. It covers licensing, governance, supervision and capital buffers, and each country turns it into national law (in the Netherlands, mainly the Wft). CRD VI (Directive (EU) 2024/1619) is the latest update."}, "BSI": {"full": "Balance sheet items statistics", "def": "The ECB’s monthly statistics on banks’ balance sheets. One of the collections the IReF is meant to merge."}, "MIR": {"full": "MFI interest rate statistics", "def": "The ECB’s statistics on the interest rates banks pay on deposits and charge on loans. Also due to be merged into the IReF."}, "ACER": {"full": "EU Agency for the Cooperation of Energy Regulators", "def": "Collects REMIT transaction reports and monitors wholesale power and gas markets for market abuse."}, "IKB": {"full": "Individueel Klantbeeld", "def": "Dutch for Single Customer View (SCV): the standard depositor file DNB uses to pay out under the Deposit Guarantee Scheme.", "deeper": "Lesson 1: The regulatory framework: players and purposes"}, "ALM": {"full": "Asset and liability management", "def": "Managing the mismatch between a bank’s assets and liabilities: interest rate, liquidity and funding risk. Usually part of treasury."}, "CFO": {"full": "Chief Financial Officer", "def": "The board member accountable for finance, including the accuracy of the financial and regulatory reports the bank submits."}, "CRO": {"full": "Chief Risk Officer", "def": "The board member accountable for risk management, including credit risk, default and the risk data behind the reports."}, "EBITDA": {"full": "Earnings before interest, taxes, depreciation and amortisation", "def": "A measure of a borrower’s operating earnings from its annual accounts, used in rating models and debt ratios."}, "ISIN": {"full": "International Securities Identification Number", "def": "A 12-character code that identifies a security (ISO 6166), for example a bond pledged as financial collateral."}, "MI": {"full": "Management information", "def": "Internal reports for management, as opposed to reports for supervisors. Often built from the same data, so the two should reconcile."}, "NPL": {"full": "Non-performing loan", "def": "A loan that is non-performing. NPL sales are portfolios of such loans sold to investors, with a loan tape describing every loan. Close to NPE, which also covers other exposures."}, "RACI": {"def": "Responsible, Accountable, Consulted, Informed: a matrix that says, for each task or decision, who does it, who owns it, who is asked and who is told."}, "BI": {"full": "Business intelligence", "def": "Reporting and analysis tools and the data models behind them, such as Power BI dashboards. In reporting chains, desktop BI files are often end-user computing."}, "FEC": {"full": "Financial economic crime", "def": "The umbrella term Dutch banks use for money laundering, terrorist financing, sanctions breaches, fraud and corruption, and for the teams and controls that fight them.", "deeper": "Lesson 2: The wider map: what else banks report"}, "ESA 2010": {"full": "European System of Accounts 2010", "def": "The EU framework for national accounts (Regulation (EU) No 549/2013). It defines the institutional sectors, such as non-financial corporations and households, that FINREP and AnaCredit use."}, "TC": {"full": "Test case", "def": "One scenario with its input data, steps and expected result. Test-case IDs such as TC-DOD-014 combine ‘test case’, the topic (here Definition of Default) and a number.", "deeper": "Lesson 11: Synthetic data testing and the DoD test plan"}, "Wwft": {"full": "Wet ter voorkoming van witwassen en financieren van terrorisme", "def": "The Dutch anti-money laundering and counter-terrorist financing act. Under it, banks report unusual transactions to the FIU."}, "Financial lease": {"def": "A lease that passes substantially all the risks and rewards of owning an asset to the client. For the bank, as lessor, it works like a loan: FINREP reports it as a finance lease, AnaCredit as the instrument type ‘financial leases’, and the leased machine works like collateral.", "deeper": "Lesson 3: Who does regulatory data work: hand-offs and scope"}, "Tier 1": {"full": "Tier 1 capital", "def": "A bank’s core capital, available to absorb losses while it keeps operating: common equity (CET1) plus additional Tier 1 instruments.", "deeper": "Lesson 2: The wider map: what else banks report"}, "Output floor": {"def": "A limit on how far banks’ own models can lower capital: risk-weighted assets must be at least a set share of the standardised result, rising from 50% in 2025 to 72.5% in 2030.", "deeper": "Lesson 2: The wider map: what else banks report"}, "ICT": {"full": "Information and communication technology", "def": "The bank’s IT systems, networks and data, and the outside providers that run them. DORA is about ICT risk.", "deeper": "Lesson 2: The wider map: what else banks report"}, "FRTB": {"full": "Fundamental Review of the Trading Book", "def": "The Basel market risk capital rules for the trading book. In the EU they apply from 1 January 2027, after two postponements.", "deeper": "Lesson 2: The wider map: what else banks report"}, "IRRBB": {"full": "Interest rate risk in the banking book", "def": "The risk that interest rate changes hit a bank’s earnings or the value of its loans and deposits, measured with supervisory tests including an outlier test.", "deeper": "Lesson 2: The wider map: what else banks report"}, "CCR": {"full": "Counterparty credit risk", "def": "The risk that the other party to a derivative or securities financing deal defaults before it settles.", "deeper": "Lesson 2: The wider map: what else banks report"}, "CVA": {"full": "Credit valuation adjustment", "def": "The change in a derivative’s value as the counterparty’s creditworthiness changes. Banks hold capital for CVA risk.", "deeper": "Lesson 2: The wider map: what else banks report"}, "ALMM": {"full": "Additional liquidity monitoring metrics", "def": "COREP liquidity templates behind the LCR and NSFR: a maturity ladder, funding concentration and the prices paid for funding.", "deeper": "Lesson 2: The wider map: what else banks report"}, "MREL": {"full": "Minimum requirement for own funds and eligible liabilities", "def": "The capital and debt a bank must hold that can be written down or converted into shares (bailed in) if it fails, set by the resolution authority.", "deeper": "Lesson 2: The wider map: what else banks report"}, "MAR": {"full": "Market Abuse Regulation", "def": "Regulation (EU) No 596/2014 on insider dealing and market manipulation. It requires banks to report suspicious orders and transactions (STORs).", "deeper": "Lesson 2: The wider map: what else banks report"}, "STOR": {"full": "Suspicious transaction and order report", "def": "A report to the market regulator (the AFM in the Netherlands) when a bank suspects insider dealing or market manipulation.", "deeper": "Lesson 2: The wider map: what else banks report"}, "DORA": {"full": "Digital Operational Resilience Act", "def": "Regulation (EU) 2022/2554, applied since 17 January 2025: ICT risk management, major ICT incident reporting, a register of ICT providers and resilience testing for financial firms.", "deeper": "Lesson 2: The wider map: what else banks report"}, "NIS2": {"full": "Network and Information Security Directive 2", "def": "The EU cybersecurity directive (EU) 2022/2555 for essential and important entities. Banks in scope also report major incidents to the national cyber authority.", "deeper": "Lesson 2: The wider map: what else banks report"}, "NCSC": {"full": "Nationaal Cyber Security Centrum", "def": "The Dutch national cyber security centre, which receives NIS2 incident reports.", "deeper": "Lesson 2: The wider map: what else banks report"}, "MiCA": {"full": "Markets in Crypto-Assets Regulation", "def": "Regulation (EU) 2023/1114: EU rules for crypto-asset service providers and for issuers of stablecoins.", "deeper": "Lesson 2: The wider map: what else banks report"}, "DAC8": {"full": "Eighth Directive on Administrative Cooperation", "def": "Council Directive (EU) 2023/2226: crypto service providers report their customers’ crypto transactions to the tax authorities from 2026; the first reports are due in 2027. It also updates CRS.", "deeper": "Lesson 2: The wider map: what else banks report"}, "CRS": {"full": "Common Reporting Standard", "def": "The OECD standard for exchanging information on financial accounts held by residents of other countries between tax authorities. An updated version applies from 2026.", "deeper": "Lesson 2: The wider map: what else banks report"}, "FATCA": {"full": "Foreign Account Tax Compliance Act", "def": "US law requiring banks worldwide to report accounts held by US persons, in the Netherlands via the Dutch tax authority.", "deeper": "Lesson 2: The wider map: what else banks report"}, "AMLR": {"full": "Anti-Money Laundering Regulation", "def": "Regulation (EU) 2024/1624: one EU rulebook for customer due diligence and suspicious transaction reporting, applying from 10 July 2027.", "deeper": "Lesson 2: The wider map: what else banks report"}, "AMLA": {"full": "Authority for Anti-Money Laundering and Countering the Financing of Terrorism", "def": "The EU anti-money laundering authority in Frankfurt, which will directly supervise around 40 high-risk cross-border firms from 2028.", "deeper": "Lesson 2: The wider map: what else banks report"}, "PSD2": {"full": "Second Payment Services Directive", "def": "Directive (EU) 2015/2366 on payment services. Among other things, it requires payment providers to report payment fraud statistics, every six months under the EBA guidelines.", "deeper": "Lesson 2: The wider map: what else banks report"}, "GAR": {"full": "Green asset ratio", "def": "The share of a bank’s assets that finance activities aligned with the EU Taxonomy. Mandatory Taxonomy disclosures for banks are paused for financial years 2025 and 2026.", "deeper": "Lesson 2: The wider map: what else banks report"}}</script>
+<script>(function(){
+"use strict";
+var D=JSON.parse(document.getElementById('lesson-data').textContent);
+var G=JSON.parse(document.getElementById('glossary-data').textContent);
+var KEY='rds-school:';
+function lsGet(k,d){try{var v=localStorage.getItem(KEY+k);return v===null?d:JSON.parse(v);}catch(e){return d;}}
+function lsSet(k,v){try{localStorage.setItem(KEY+k,JSON.stringify(v));}catch(e){}}
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+
+/* ---------- mascot: Draadje, a ball of thread ---------- */
+function mascot(mood,cls){
+  var mouth={happy:'<path d="M41 62 Q50 71 59 62" stroke="#1f2a37" stroke-width="3.5" fill="none" stroke-linecap="round"/>',
+    think:'<path d="M43 64 L57 62" stroke="#1f2a37" stroke-width="3.5" stroke-linecap="round"/>',
+    wow:'<ellipse cx="50" cy="65" rx="5" ry="6.5" fill="#1f2a37"/>',
+    oops:'<path d="M42 66 Q46 61 50 66 Q54 71 58 66" stroke="#1f2a37" stroke-width="3.5" fill="none" stroke-linecap="round"/>'}[mood]||'';
+  var eyes=mood==='think'?'<circle cx="41" cy="46" r="5" fill="#fff"/><circle cx="59" cy="46" r="5" fill="#fff"/><circle cx="42.5" cy="43.5" r="2.6" fill="#1f2a37"/><circle cx="60.5" cy="43.5" r="2.6" fill="#1f2a37"/>'
+    :'<circle cx="41" cy="48" r="5.5" fill="#fff"/><circle cx="59" cy="48" r="5.5" fill="#fff"/><circle cx="41.5" cy="49" r="3" fill="#1f2a37"/><circle cx="59.5" cy="49" r="3" fill="#1f2a37"/>';
+  var extra=mood==='oops'?'<path d="M74 30 q4 7 0 10 q-4 -3 0 -10z" fill="#7cc8ff"/>':(mood==='wow'?'<path d="M78 22 l3 -7 M84 28 l7 -3 M70 18 l0 -7" stroke="#ffc23d" stroke-width="3" stroke-linecap="round"/>':'');
+  return '<svg class="'+(cls||'')+'" viewBox="0 0 100 100" aria-hidden="true">'+
+   '<path class="tail" d="M80 74 C92 80 94 92 84 96 C76 99 70 92 62 95" stroke="#9b6bff" stroke-width="3.5" fill="none" stroke-linecap="round"/>'+
+   '<circle cx="50" cy="54" r="34" fill="#1cb0a0"/>'+
+   '<path d="M22 44 Q50 30 78 46 M18 58 Q50 44 82 62 M26 76 Q52 62 76 80 M36 24 Q28 54 40 86 M62 22 Q76 50 64 87" stroke="#7fe0d3" stroke-width="3" fill="none" opacity=".75"/>'+
+   '<circle cx="50" cy="54" r="34" fill="none" stroke="#128a7d" stroke-width="3"/>'+
+   '<circle cx="33" cy="60" r="4.5" fill="#ff9aa2" opacity=".7"/><circle cx="67" cy="60" r="4.5" fill="#ff9aa2" opacity=".7"/>'+
+   '<g class="eyes">'+eyes+'</g>'+mouth+extra+'</svg>';
+}
+window.RDSmascot=mascot;
+
+/* ---------- Draadje pop-up buddy ---------- */
+var bud=el('div','buddy','<div class="bb"></div><span class="bm"></span>');bud.setAttribute('aria-hidden','true');document.body.appendChild(bud);
+var budT=null;
+function buddy(mood,text,ms){
+  bud.querySelector('.bm').innerHTML=mascot(mood||'happy');bud.querySelector('.bb').innerHTML=text;
+  bud.className='buddy show m-'+(mood||'happy');clearTimeout(budT);budT=setTimeout(function(){bud.className='buddy';},ms||2600);
+}
+window.RDSbuddy=buddy;
+/* ---------- text with glossary terms ---------- */
+function fmt(s){
+  s=String(s);
+  s=s.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g,function(m,t,l){
+    var k=t.trim();var lab=l||t;
+    if(!G[k]){console.warn('glossary missing',k);return lab;}
+    return '<button type="button" class="term" data-term="'+esc(k)+'">'+lab+'</button>';});
+  s=s.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
+  return s;
+}
+function plain(s){return String(s).replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g,function(m,t,l){return l||t;}).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');}
+
+/* ---------- header state ---------- */
+var state={done:0,total:0,correct:0,tries:0,xp:0};
+var units=[];
+function today(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+function streak(){
+  var s=lsGet('streak',{n:0,last:''});var t=today();
+  if(s.last===t)return s.n;
+  var y=new Date();y.setDate(y.getDate()-1);var yy=y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate();
+  s.n=(s.last===yy)?s.n+1:1;s.last=t;lsSet('streak',s);return s.n;
+}
+function totalXP(){return lsGet('xp',0);}
+function addXP(n){state.xp+=n;lsSet('xp',totalXP()+n);paint();}
+function paint(){
+  var p=document.querySelector('.pbar i');if(p)p.style.width=(state.total?Math.round(100*state.done/state.total):0)+'%';
+  var x=document.getElementById('hdrXP');if(x)x.textContent=totalXP();
+}
+function verdict(box,kind,head,body){
+  var mood=kind==='ok'?'happy':(kind==='no'?'oops':'think');
+  var v=el('div','verdict '+kind,mascot(mood)+'<div><b class="h">'+head+'</b>'+fmt(body||'')+'</div>');
+  v.setAttribute('role','status');box.appendChild(v);
+  buddy(mood,kind==='ok'?head:(kind==='no'?pick(['Untangle it and read why.','Wrong answers teach too!','Every miss is a thread to follow.']):head),2600);
+  return v;
+}
+var praise=['Nice thread!','Spot on.','Clean lineage.','Exactly.','That ties up.'];
+var miss=['Not quite.','Close, but no.','Let’s untangle that.','Good guess, wrong thread.'];
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function unitDone(u,ok,scored){
+  if(u._done)return;u._done=true;state.done++;
+  if(scored){state.tries++;if(ok){state.correct++;addXP(10);}else addXP(2);}else addXP(5);
+  paint();if(state.done===state.total)finish();
+}
+
+/* ---------- renderers ---------- */
+var R={};
+R.text=function(u,b){};
+R.mcq=function(u,b){
+  var o=el('div','opts');
+  u.options.forEach(function(t,i){
+    var bt=el('button','opt',plain(t));bt.type='button';
+    bt.onclick=function(ev){if(ev.target.closest('.term'))return;
+      o.querySelectorAll('.opt').forEach(function(x){x.disabled=true;});
+      var ok=i===u.answer;bt.classList.add(ok?'right':'wrong');
+      if(!ok)o.children[u.answer].classList.add('missed');
+      verdict(b,ok?'ok':'no',ok?pick(praise):pick(miss)+' The answer is: '+u.options[u.answer].replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g,function(m,t,l){return l||t;}),u.why);
+      unitDone(u,ok,true);};
+    o.appendChild(bt);});
+  b.appendChild(o);
+};
+/* ---- shared: check/reset row with second-try bonus ---- */
+function checkRow(b,label){
+  var r=el('div','row');r.style.marginTop='10px';
+  var chk=el('button','btn primary',label||'Check');chk.type='button';
+  var rst=el('button','btn','↺ Reset');rst.type='button';rst.style.display='none';
+  r.appendChild(chk);r.appendChild(rst);b.appendChild(r);return {chk:chk,rst:rst};
+}
+function scoreCheck(u,b,allRight,n,total,head,body){
+  u._attempts=(u._attempts||0)+1;
+  if(u._v){u._v.remove();u._v=null;}
+  if(u._attempts===1){
+    u._v=verdict(b,allRight?'ok':'no',head,body);
+    unitDone(u,n>=Math.ceil(total*0.75),true);
+  }else{
+    var bonus=allRight&&!u._bonus;
+    if(bonus){u._bonus=true;addXP(5);}
+    u._v=verdict(b,allRight?'ok':'no',allRight?(bonus?'Second try: all right! +5 XP bonus':'All right again.'):head,body);
+  }
+}
+/* ---- drag helper (pointer events, works for mouse and touch) ---- */
+function dragGhost(src,ev){
+  var r=src.getBoundingClientRect();var g=src.cloneNode(true);g.classList.add('ghost');
+  g.style.width=r.width+'px';g.style.left=r.left+'px';g.style.top=r.top+'px';document.body.appendChild(g);
+  var dx=ev.clientX-r.left,dy=ev.clientY-r.top,lastY=ev.clientY,on=true,onScroll=null;
+  (function loop(){if(!on)return;var e=60,v=0;if(lastY<e)v=-Math.ceil((e-lastY)/4);else if(lastY>innerHeight-e)v=Math.ceil((lastY-innerHeight+e)/4);
+    if(v){window.scrollBy(0,v);if(onScroll)onScroll();}requestAnimationFrame(loop);})();
+  return {el:g,onScroll:function(f){onScroll=f;},move:function(e){lastY=e.clientY;g.style.left=(e.clientX-dx)+'px';g.style.top=(e.clientY-dy)+'px';},
+    drop:function(e){on=false;g.remove();var ts=document.elementsFromPoint(e.clientX,e.clientY);for(var k=0;k<ts.length;k++){if(ts[k].closest&&ts[k].closest('.scol,.spile,.oitem'))return ts[k];}return ts[0]||null;}};
+}
+/* ---- sort: drag items into columns (tap / keyboard fallback) ---- */
+R.sort=function(u,b){
+  var picks={},sel=null,locked=false;
+  var hint=el('div','note','Drag each card by its ⋮⋮ handle into a column. Or tap a card, then tap a column.');hint.style.marginTop='0';b.appendChild(hint);
+  var pile=el('div','spile');pile.dataset.b='-1';pile.innerHTML='<div class="sh">To sort</div><div class="szone"></div>';
+  var cols=el('div','scols');
+  u.buckets.forEach(function(bn,j){var c=el('div','scol');c.dataset.b=j;c.tabIndex=0;c.setAttribute('role','button');c.setAttribute('aria-label','Place selected card in '+bn);
+    c.innerHTML='<div class="sh">'+esc(bn)+'</div><div class="szone"></div>';cols.appendChild(c);});
+  var fixes=el('div','fixes');
+  b.appendChild(pile);b.appendChild(cols);b.appendChild(fixes);
+  var btns=checkRow(b);
+  function place(i,bk){if(locked)return;if(bk<0)delete picks[i];else picks[i]=bk;sel=null;render();}
+  function render(){
+    pile.querySelector('.szone').innerHTML='';cols.querySelectorAll('.szone').forEach(function(z){z.innerHTML='';});
+    u.items.forEach(function(it,i){
+      var c=el('div','chip2'+(sel===i?' sel':'')+(u._marks&&u._marks[i]!==undefined?(u._marks[i]?' ok':' bad'):''));
+      c.tabIndex=0;c.setAttribute('role','button');c.setAttribute('aria-pressed',sel===i?'true':'false');
+      c.innerHTML='<span class="grip" aria-hidden="true">⋮⋮</span><span class="ct">'+plain(it[0])+'</span>';
+      c.addEventListener('click',function(e){if(locked)return;sel=(sel===i?null:i);render();});
+      c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();c.click();}});
+      c.querySelector('.grip').addEventListener('pointerdown',function(ev){if(locked)return;ev.preventDefault();ev.stopPropagation();
+        var gh=dragGhost(c,ev);c.classList.add('dragging');
+        function mv(e){gh.move(e);}
+        function up(e){document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',up);c.classList.remove('dragging');
+          var t=gh.drop(e);var z=t&&t.closest&&t.closest('.scol,.spile');if(z&&b.contains(z))place(i,+z.dataset.b);else render();}
+        document.addEventListener('pointermove',mv);document.addEventListener('pointerup',up);});
+      var zone=picks[i]===undefined?pile.querySelector('.szone'):cols.children[picks[i]].querySelector('.szone');zone.appendChild(c);
+    });
+    pile.style.display=Object.keys(picks).length===u.items.length?'none':'';
+    cols.classList.toggle('armed',sel!==null);
+    btns.chk.disabled=locked||Object.keys(picks).length<u.items.length;
+  }
+  cols.querySelectorAll('.scol').forEach(function(c){
+    c.addEventListener('click',function(e){if(sel!==null&&!e.target.closest('.chip2'))place(sel,+c.dataset.b);});
+    c.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&sel!==null){e.preventDefault();place(sel,+c.dataset.b);}});});
+  btns.chk.onclick=function(){
+    locked=true;u._marks={};var n=0;fixes.innerHTML='';
+    u.items.forEach(function(it,i){var ok=picks[i]===it[1];u._marks[i]=ok;if(ok)n++;
+      if(!ok||it[2])fixes.appendChild(el('div','fix',(ok?'✓ ':'✗ ')+'<b>'+plain(it[0])+'</b> → '+esc(u.buckets[it[1]])+(it[2]?'. '+fmt(it[2]):'')));});
+    render();btns.rst.style.display='';
+    scoreCheck(u,b,n===u.items.length,n,u.items.length,n+' of '+u.items.length+' right.',u.why||'');};
+  btns.rst.onclick=function(){locked=false;picks={};sel=null;u._marks=null;fixes.innerHTML='';if(u._v){u._v.remove();u._v=null;}btns.rst.style.display='none';render();};
+  render();
+};
+/* ---- order: drag by grip handle, or up/down buttons ---- */
+R.order=function(u,b){
+  function start(){var c=u.items.map(function(t,i){return i;});var seed=u.items.length*7+3;c.sort(function(a,d){return ((a*seed)%11)-((d*seed)%11);});if(c.every(function(v,i){return v===i;}))c.reverse();return c;}
+  var cur=start(),locked=false,marks=null;
+  var hint=el('div','note','Drag a card by its ⋮⋮ handle, or use the arrows.');hint.style.marginTop='0';b.appendChild(hint);
+  var list=el('div','olist');b.appendChild(list);
+  var btns=checkRow(b,'Check order');
+  function draw(){list.innerHTML='';cur.forEach(function(ix,pos){
+    var r=el('div','oitem'+(marks?(marks[pos]?' ok':' bad'):''),'<span class="grip" aria-hidden="true">⋮⋮</span><span class="n">'+(pos+1)+'</span><span class="tx">'+plain(u.items[ix])+'</span>');
+    var up=el('button',null,'↑');up.type='button';up.setAttribute('aria-label','Move up');up.disabled=pos===0||locked;
+    var dn=el('button',null,'↓');dn.type='button';dn.setAttribute('aria-label','Move down');dn.disabled=pos===cur.length-1||locked;
+    up.onclick=function(){var t=cur[pos-1];cur[pos-1]=cur[pos];cur[pos]=t;draw();};
+    dn.onclick=function(){var t=cur[pos+1];cur[pos+1]=cur[pos];cur[pos]=t;draw();};
+    r.appendChild(up);r.appendChild(dn);
+    r.querySelector('.grip').addEventListener('pointerdown',function(ev){if(locked)return;ev.preventDefault();
+      var moving=cur[pos];r.classList.add('dragging');var gh=dragGhost(r,ev);
+      function mv(e){gh.move(e);var rows=[].slice.call(list.children);var to=rows.length-1;
+        for(var k=0;k<rows.length;k++){var rr=rows[k].getBoundingClientRect();if(e.clientY<rr.top+rr.height/2){to=k;break;}}
+        var from=cur.indexOf(moving);if(to!==from){cur.splice(from,1);cur.splice(to,0,moving);draw();var nr=list.children[cur.indexOf(moving)];if(nr)nr.classList.add('dragging');}}
+      function upf(e){document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',upf);gh.drop(e);draw();}
+      document.addEventListener('pointermove',mv);document.addEventListener('pointerup',upf);});
+    list.appendChild(r);});}
+  draw();
+  btns.chk.onclick=function(){locked=true;marks=cur.map(function(ix,pos){return ix===pos;});var n=marks.filter(Boolean).length;var all=n===cur.length;
+    btns.chk.disabled=true;btns.rst.style.display='';draw();
+    var right=u.items.map(function(t,i){return (i+1)+'. '+plain(t);}).join('<br>');
+    scoreCheck(u,b,all,n,cur.length,all?pick(praise):n+' of '+cur.length+' in the right place. The order is:',(all?'':right+'<br><br>')+(u.why||''));
+    if(!all)u._needRetry=true;};
+  btns.rst.onclick=function(){locked=false;marks=null;cur=start();btns.chk.disabled=false;btns.rst.style.display='none';if(u._v){u._v.remove();u._v=null;}draw();};
+};
+R.explore=function(u,b){
+  var seen={};var tiles=el('div','tiles');var det=el('div','detail',fmt(u.hint||'Tap a tile to open it.'));
+  u.tiles.forEach(function(t,i){var x=el('button','tile','<span class="ic">'+(t.icon||'•')+'</span><b>'+plain(t.title)+'</b><small>'+plain(t.sub||'')+'</small>');
+    x.type='button';x.setAttribute('aria-pressed','false');
+    x.onclick=function(ev){if(ev.target.closest('.term'))return;tiles.querySelectorAll('.tile').forEach(function(y){y.setAttribute('aria-pressed','false');});x.setAttribute('aria-pressed','true');x.classList.add('seen');
+      det.innerHTML='<b>'+plain(t.title)+':</b> '+fmt(t.body);seen[i]=1;
+      if(Object.keys(seen).length===u.tiles.length)unitDone(u,true,false);};
+    tiles.appendChild(x);});
+  b.appendChild(tiles);b.appendChild(det);
+};
+/* ---------- B4-2: report families (tabs that open cards) ---------- */
+var STK={now:'Applies now',soon:'Coming',phase:'Phasing in',paused:'Paused',proposed:'Proposed',course:'In this course'};
+R.families=function(u,b){
+  var seen={},row=el('div','famtabs'),pane=el('div','fampane');row.setAttribute('role','tablist');
+  b.appendChild(el('p','famhint',fmt(u.hint||'Open each family.')));
+  function show(i){var f=u.families[i];seen[i]=1;
+    row.querySelectorAll('.famtab').forEach(function(t,j){t.setAttribute('aria-selected',j===i?'true':'false');if(seen[j])t.classList.add('seen');});
+    pane.innerHTML='<div class="famhead"><span class="ic">'+f.icon+'</span><div><b>'+esc(f.name)+'</b><small>'+fmt(f.q||'')+'</small></div></div>';
+    var g=el('div','famgrid');
+    f.tiles.forEach(function(t){g.appendChild(el('div','famcard'+(t.crypto?' crypto':''),
+      '<div class="fc-t">'+(t.crypto?'<span class="fc-coin" title="Crypto">🪙</span>':'')+plain(t.t)+'</div>'+
+      '<div class="fc-chips"><span class="fc-to">→ '+esc(t.to)+'</span><span class="fc-st st-'+t.sk+'">'+esc(t.st)+'</span></div>'+
+      '<div class="fc-b">'+fmt(t.body)+'</div>'));});
+    pane.appendChild(g);
+    if(Object.keys(seen).length===u.families.length)unitDone(u,true,false);}
+  u.families.forEach(function(f,i){var t=el('button','famtab','<span class="ic">'+f.icon+'</span><span>'+esc(f.short||f.name)+'</span>');
+    t.type='button';t.setAttribute('role','tab');t.setAttribute('aria-selected','false');t.onclick=function(){show(i);};row.appendChild(t);});
+  b.appendChild(row);b.appendChild(pane);
+  pane.innerHTML='<p class="famhint" style="margin:0">Pick a family above to see its reports.</p>';
+};
+R.trace=function(u,b){
+  var hops=[];u.hops.forEach(function(h){var d=el('div','hop','<b>'+fmt(h.title)+'</b><div>'+fmt(h.body)+'</div>'+(h.control?'<div class="ctl">Control: '+fmt(h.control)+'</div>':''));b.appendChild(d);hops.push(d);});
+  var i=0;var bt=el('button','btn primary',u.start||'Follow the thread');bt.type='button';
+  bt.onclick=function(){if(i<hops.length){hops[i].classList.add('show');i++;bt.textContent=i<hops.length?'Next hop ↓':'Back at the source ✓';}
+    if(i>=hops.length){bt.disabled=true;unitDone(u,true,false);}};
+  var r=el('div','row');r.appendChild(bt);b.appendChild(r);
+};
+R.say=function(u,b){
+  b.appendChild(el('div','case','<b>Situation:</b> '+fmt(u.situation)));
+  var row=el('div','sayrow');row.setAttribute('role','tablist');var line=el('div','sayline',fmt('Pick who is across the table.'));
+  var seen={};
+  u.lines.forEach(function(l,i){var t=el('button','saytab',esc(l[0]));t.type='button';t.setAttribute('role','tab');t.setAttribute('aria-selected','false');
+    t.onclick=function(){row.querySelectorAll('.saytab').forEach(function(y){y.setAttribute('aria-selected','false');});t.setAttribute('aria-selected','true');
+      line.innerHTML='“'+fmt(l[1])+'”'+(l[2]?'<small>'+fmt(l[2])+'</small>':'');seen[i]=1;if(Object.keys(seen).length===u.lines.length)unitDone(u,true,false);};
+    row.appendChild(t);});
+  b.appendChild(row);b.appendChild(line);
+};
+R.recap=function(u,b){var g=el('div','recap');u.cards.forEach(function(c){g.appendChild(el('div','rc','<b>'+fmt(c[0])+'</b>'+fmt(c[1])));});b.appendChild(g);
+  var bt=el('button','btn primary','Got it');bt.type='button';bt.onclick=function(){bt.disabled=true;bt.textContent='✓ Recap done';unitDone(u,true,false);};var r=el('div','row');r.style.marginTop='12px';r.appendChild(bt);b.appendChild(r);};
+
+/* sim: definition of default counter */
+R.dodsim=function(u,b){
+  var box=el('div','sim');
+  box.innerHTML='<div class="row" style="gap:18px;align-items:flex-start">'+
+   '<div class="ctrl"><label for="ds-seg">Obligor type</label><select id="ds-seg"><option value="r">Retail (absolute limit €100)</option><option value="n">Non-retail (absolute limit €500)</option></select></div>'+
+   '<div class="ctrl"><label for="ds-pd">Total amount past due (€)</label><input id="ds-pd" type="number" min="0" step="10" value="'+(u.pd||650)+'"></div>'+
+   '<div class="ctrl"><label for="ds-ex">Total on-balance exposure (€)</label><input id="ds-ex" type="number" min="1" step="1000" value="'+(u.ex||40000)+'"></div></div>'+
+   '<div class="ctrl"><label for="ds-d">Consecutive days both limits are breached: <span id="ds-dv"></span></label><input id="ds-d" type="range" min="0" max="180" value="40"></div>'+
+   '<div class="counter" aria-hidden="true"><i id="ds-bar"></i><span class="m90" style="left:50%"></span></div>'+
+   '<div class="lights"><div class="light" id="ds-a"></div><div class="light" id="ds-r"></div></div>'+
+   '<div class="status" id="ds-st" aria-live="polite"></div>';
+  b.appendChild(box);
+  var touched=0;
+  function q(id){return box.querySelector('#'+id);}
+  function upd(){
+    var seg=q('ds-seg').value,pd=+q('ds-pd').value||0,ex=Math.max(1,+q('ds-ex').value||1),d=+q('ds-d').value;
+    var lim=seg==='r'?100:500,rel=100*pd/ex;
+    var aOn=pd>lim,rOn=rel>1;
+    q('ds-a').className='light '+(aOn?'on':'off');q('ds-a').innerHTML='Absolute test<span class="v">€'+pd.toLocaleString('en')+(aOn?' > ':' ≤ ')+'€'+lim+'</span>'+(aOn?'Breached':'Not breached');
+    q('ds-r').className='light '+(rOn?'on':'off');q('ds-r').innerHTML='Relative test<span class="v">'+rel.toFixed(2)+'%'+(rOn?' > ':' ≤ ')+'1%</span>'+(rOn?'Breached':'Not breached');
+    var mat=aOn&&rOn;var days=mat?d:0;
+    q('ds-dv').textContent=mat?d+' days':'counter not running (not material)';
+    q('ds-bar').style.width=Math.min(100,days/180*100)+'%';
+    var st=q('ds-st');
+    if(!mat){st.className='status perf';st.textContent='Not material: no default counter. Performing (for past-due purposes)';}
+    else if(days>90){st.className='status def';st.textContent='DEFAULT: material past due for more than 90 consecutive days';}
+    else if(days>0){st.className='status pd';st.textContent='Material past due, day '+days+' of 90. Watch it, not yet default';}
+    else{st.className='status pd';st.textContent='Material, counter at day 0';}
+    touched++;if(touched>3)unitDone(u,true,false);
+  }
+  ['ds-seg','ds-pd','ds-ex','ds-d'].forEach(function(id){q(id).addEventListener('input',upd);});
+  upd();touched=0;
+};
+/* sim: net collateral value + allocation */
+R.allocsim=function(u,b){
+  var box=el('div','sim');
+  box.innerHTML='<div class="row" style="gap:18px;align-items:flex-start">'+
+   '<div class="ctrl"><label for="al-v">Warehouse market value (€)</label><input id="al-v" type="number" step="50000" value="3000000"></div>'+
+   '<div class="ctrl"><label for="al-h">Haircut (%)</label><input id="al-h" type="number" min="0" max="90" step="5" value="20"></div>'+
+   '<div class="ctrl"><label for="al-p">Prior-ranking claims (€)</label><input id="al-p" type="number" min="0" step="50000" value="0"></div></div>'+
+   '<div class="row" style="gap:18px;align-items:flex-start"><div class="ctrl"><label for="al-a">Term loan (€)</label><input id="al-a" type="number" step="50000" value="2000000"></div>'+
+   '<div class="ctrl"><label for="al-b">Revolving credit drawn (€)</label><input id="al-b" type="number" step="50000" value="2500000"></div>'+
+   '<div class="ctrl"><label for="al-m">Allocation method</label><select id="al-m"><option value="p">Pro rata by exposure</option><option value="s">Seniority: term loan first</option></select></div></div>'+
+   '<div class="lights"><div class="light off" id="al-ncv"></div><div class="light off" id="al-ltv"></div></div>'+
+   '<div class="tbw"><table class="t"><thead><tr><th>Loan</th><th style="text-align:right">Exposure</th><th style="text-align:right">Allocated NCV</th><th style="text-align:right">Uncovered</th></tr></thead><tbody id="al-t"></tbody></table></div>'+
+   '<div class="note" id="al-n" aria-live="polite"></div>';
+  b.appendChild(box);var touched=0;
+  function q(id){return box.querySelector('#'+id);}
+  function eur(x){return '€'+Math.round(x).toLocaleString('en');}
+  function upd(){
+    var v=Math.max(0,+q('al-v').value||0),h=Math.min(90,Math.max(0,+q('al-h').value||0)),pc=Math.max(0,+q('al-p').value||0),A=Math.max(0,+q('al-a').value||0),B=Math.max(0,+q('al-b').value||0),m=q('al-m').value;
+    var ncv=Math.max(0,v*(1-h/100)-pc),a,bb;
+    if(m==='p'){var tot=A+B||1;a=Math.min(A,ncv*A/tot);bb=Math.min(B,ncv*B/tot);}else{a=Math.min(A,ncv);bb=Math.min(B,ncv-a);}
+    q('al-ncv').innerHTML='Net collateral value<span class="v">'+eur(ncv)+'</span>'+eur(v)+' − '+h+'% haircut − '+eur(pc)+' prior claims';
+    var ltv=v?Math.round(100*(A+B+pc)/v):0;
+    q('al-ltv').className='light '+(ltv>100?'on':'off');
+    q('al-ltv').innerHTML='Loan-to-value (incl. prior claims)<span class="v">'+(v?ltv+'%':'n/a')+'</span>('+eur(A+B)+' + '+eur(pc)+') ÷ '+eur(v);
+    function row(n,e,al){return '<tr><td>'+n+'</td><td class="num">'+eur(e)+'</td><td class="num">'+eur(al)+'</td><td class="num">'+eur(e-al)+'</td></tr>';}
+    q('al-t').innerHTML=row('Term loan',A,a)+row('Revolving credit',B,bb)+'<tr><td><b>Total</b></td><td class="num">'+eur(A+B)+'</td><td class="num">'+eur(a+bb)+'</td><td class="num">'+eur(A+B-a-bb)+'</td></tr>';
+    q('al-n').innerHTML='Allocated in total: <b>'+eur(a+bb)+'</b>. This can never be more than the net collateral value, and no loan gets more than its own exposure. Try adding a €1,000,000 prior-ranking mortgage held by another lender and watch the NCV and LTV move.';
+    touched++;if(touched>3)unitDone(u,true,false);
+  }
+  ['al-v','al-h','al-p','al-a','al-b','al-m'].forEach(function(id){q(id).addEventListener('input',upd);});upd();touched=0;
+};
+
+/* sim: make the case (capacity cost) */
+R.casesim=function(u,b){
+  var box=el('div','sim');
+  box.innerHTML='<div class="ctrl"><label for="cs-h">Hours of manual copy-paste and aggregation per month: <span id="cs-hv"></span></label><input id="cs-h" type="range" min="10" max="150" step="5" value="'+(u.hours||65)+'"></div>'+
+   '<div class="row" style="gap:18px;align-items:flex-start"><div class="ctrl"><label for="cs-r">Cost per hour, fully loaded (€)</label><input id="cs-r" type="number" min="20" max="300" step="5" value="'+(u.rate||80)+'"></div>'+
+   '<div class="ctrl"><label for="cs-f">Productive hours per full-time person per year</label><input id="cs-f" type="number" min="1000" max="2000" step="50" value="1600"></div></div>'+
+   '<div class="lights"><div class="light on" id="cs-y"></div><div class="light on" id="cs-p"></div><div class="light on" id="cs-c"></div></div>'+
+   '<div class="slide" aria-live="polite"><div class="sk">One slide for the owner</div><h3 style="margin:4px 0 8px">Retire the copy-paste chain</h3>'+
+   '<p><b>Cost:</b> <span id="cs-txt"></span></p>'+
+   '<p style="margin-bottom:2px"><b>Risk:</b></p><ul style="margin-top:0"><li>Misreporting from a hand-built chain nobody can fully trace</li><li>Late submission when one step slips or one person is away</li><li>Key-person dependency: the process lives in a few people’s heads</li></ul>'+
+   '<p><b>Ask:</b> a mandate beyond “fix existing reports”: time to test and adopt the new view, and to retire the manual steps.</p></div>';
+  b.appendChild(box);var touched=0;
+  function q(id){return box.querySelector('#'+id);}
+  function upd(){var h=+q('cs-h').value,r=Math.max(0,+q('cs-r').value||0),f=Math.max(1,+q('cs-f').value||1600);
+    var y=h*12,p=y/f,c=y*r;q('cs-hv').textContent=h+' hours';
+    q('cs-y').innerHTML='Hours per year<span class="v">'+y.toLocaleString('en')+'</span>'+h+' × 12 months';
+    q('cs-p').innerHTML='Full-time people<span class="v">'+p.toFixed(2)+'</span>'+y.toLocaleString('en')+' ÷ '+f.toLocaleString('en')+' hours';
+    q('cs-c').innerHTML='Cost per year<span class="v">€'+Math.round(c).toLocaleString('en')+'</span>at €'+r+' an hour';
+    q('cs-txt').textContent='about '+y.toLocaleString('en')+' hours a year, roughly '+p.toFixed(1)+' full-time people, or €'+Math.round(c).toLocaleString('en')+' a year spent copying and pasting instead of analysing.';
+    touched++;if(touched>2)unitDone(u,true,false);}
+  ['cs-h','cs-r','cs-f'].forEach(function(id){q(id).addEventListener('input',upd);});upd();touched=0;
+};
+
+/* ---------- B2-2: animated visuals: predict, then reveal step by step, then explore ---------- */
+var RM=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+function vtext(lines,x,y,cls,lh){return lines.map(function(t,i){return '<text class="'+cls+'" x="'+x+'" y="'+(y+i*lh)+'" text-anchor="middle">'+esc(t)+'</text>';}).join('');}
+function vnode(n){
+  var cx=n.x+n.w/2,h='';
+  if(n.kind==='group'){h='<rect class="gbox" x="'+n.x+'" y="'+n.y+'" width="'+n.w+'" height="'+n.h+'" rx="16"/><text class="glab" x="'+(n.x+8)+'" y="'+(n.y+16)+'">'+esc(n.label)+'</text>';}
+  else if(n.kind==='dot'){h='<circle cx="'+n.x+'" cy="'+n.y+'" r="'+(n.r||8)+'"/>';}
+  else if(n.kind==='label'){h='<text class="llab" x="'+n.x+'" y="'+n.y+'">'+esc(n.label)+'</text>';}
+  else{
+    h='<rect x="'+n.x+'" y="'+n.y+'" width="'+n.w+'" height="'+n.h+'" rx="10"/>';
+    var L=String(n.label).split('\n'),y0=n.y+(n.ty||18);h+=vtext(L,cx,y0,'nl',15);
+    var yy=y0+L.length*15-2;
+    if(n.sub){var S=String(n.sub).split('\n');h+=vtext(S,cx,yy+1,'ns',13);yy+=S.length*13;}
+    if(n.chips){var cw=n.chips.map(function(c){return c.length*6.1+16;}),tot=cw.reduce(function(a,c){return a+c;},0)+(cw.length-1)*6,x0=cx-tot/2;
+      n.chips.forEach(function(c,i){h+='<rect class="chip" x="'+x0+'" y="'+(yy+2)+'" width="'+cw[i]+'" height="19" rx="9.5"/><text class="ct" x="'+(x0+cw[i]/2)+'" y="'+(yy+15.5)+'" text-anchor="middle">'+esc(c)+'</text>';x0+=cw[i]+6;});yy+=23;}
+    if(n.field){var fw=n.field.length*5.7+20;h+='<g class="fld"><rect x="'+(cx-fw/2)+'" y="'+(yy+3)+'" width="'+fw+'" height="19" rx="9.5"/><text x="'+cx+'" y="'+(yy+16.5)+'" text-anchor="middle">'+esc(n.field)+'</text></g>';yy+=23;}
+    if(n.bar){var bx=n.x+14,bw=n.w-28,by=n.y+n.h-16;
+      h+='<g class="bar"><rect class="trk" x="'+bx+'" y="'+by+'" width="'+bw+'" height="8" rx="4"/><rect class="fil" x="'+bx+'" y="'+by+'" width="'+bw+'" height="8" rx="4"/>'+
+        (n.bar||[]).map(function(m){var mx=bx+bw*m[0];return '<line x1="'+mx+'" x2="'+mx+'" y1="'+(by-3)+'" y2="'+(by+11)+'"/><text class="bm" x="'+mx+'" y="'+(by-6)+'" text-anchor="'+(m[2]||'middle')+'">'+esc(m[1])+'</text>';}).join('')+'</g>';}
+  }
+  return '<g class="n k-'+(n.kind||'box')+(n.hidden?' hid':'')+'" data-id="'+n.id+'">'+h+'</g>';
+}
+function vanchor(n,side,off){
+  if(n.kind==='dot')return [n.x,n.y+(side==='t'?-(n.r||8):(n.r||8))];
+  var x=off!=null?n.x+off:n.x+n.w/2;return side==='t'?[x,n.y]:[x,n.y+n.h];
+}
+function vedge(e,N){
+  if(e.d)return e.d;var a=N[e.from],b=N[e.to];
+  if(e.h){var rt=(b.x+b.w/2)>(a.x+a.w/2),p0=[rt?a.x+a.w:a.x,a.y+a.h/2+(e.fy||0)],q0=[rt?b.x:b.x+b.w,b.y+b.h/2+(e.ty||0)],mx=(p0[0]+q0[0])/2;
+    return 'M'+p0[0]+' '+p0[1]+' C'+mx+' '+p0[1]+' '+mx+' '+q0[1]+' '+q0[0]+' '+q0[1];}
+  var ac=a.kind==='dot'?a.y:a.y+a.h/2,bc=b.kind==='dot'?b.y:b.y+b.h/2,down=bc>ac;
+  var p=vanchor(a,down?'b':'t',e.fx),q=vanchor(b,down?'t':'b',e.tx),my=(p[1]+q[1])/2;
+  return 'M'+p[0]+' '+p[1]+' C'+p[0]+' '+my+' '+q[0]+' '+my+' '+q[0]+' '+q[1];
+}
+R.viz=function(u,b){
+  var N={},E={};u.nodes.forEach(function(n){N[n.id]=n;});u.edges.forEach(function(e){E[e.id]=e;});
+  var answered=false,ok=false,cur=-1,explore=false,spunPrev={},busy=0;
+  var o=el('div','opts');b.appendChild(o);
+  var wrap=el('div','vz');wrap.style.display='none';
+  var vb=u.view||[360,400];
+  var groups=u.nodes.filter(function(n){return n.kind==='group';}),rest=u.nodes.filter(function(n){return n.kind!=='group';});
+  var dra=mascot('happy').replace('<svg class=""','<svg class="vdm" x="-17" y="-31" width="34" height="34"');
+  wrap.innerHTML='<svg class="vzs" viewBox="0 0 '+vb[0]+' '+vb[1]+'" role="img" aria-label="'+esc(u.alt||'')+'">'+
+    groups.map(vnode).join('')+'<g class="edges">'+u.edges.map(function(e){return '<path class="e off" data-id="'+e.id+'" d="'+vedge(e,N)+'"/>';}).join('')+'</g>'+
+    rest.map(vnode).join('')+'<g class="elabs"></g><g class="vd off" transform="translate(0,0)">'+dra+'</g></svg>'+
+    '<div class="vzcap" aria-live="polite"></div><div class="row vzrow"><button type="button" class="btn vzb">← Back</button><button type="button" class="btn primary vzf">Next →</button></div>'+
+    '<div class="detail vzdet" style="display:none"></div>';
+  var svg=wrap.querySelector('svg'),cap=wrap.querySelector('.vzcap'),bk=wrap.querySelector('.vzb'),fw=wrap.querySelector('.vzf'),det=wrap.querySelector('.vzdet'),vd=wrap.querySelector('.vd');
+  function P(id){return svg.querySelector('.e[data-id="'+id+'"]');}
+  function G_(id){return svg.querySelector('.n[data-id="'+id+'"]');}
+  var labsDone=false;
+  function labels(){if(labsDone)return;labsDone=true;var g=svg.querySelector('.elabs'),h='';
+    u.edges.forEach(function(e){if(!e.label)return;var p=P(e.id),L=p.getTotalLength(),pt=p.getPointAtLength(L*(e.lt||.5));
+      h+='<text class="elab off" data-id="'+e.id+'" x="'+(pt.x+(e.lx||0))+'" y="'+(pt.y+4+(e.ly||0))+'" text-anchor="middle">'+esc(e.label)+'</text>';});g.innerHTML=h;}
+  function place(x,y){vd.setAttribute('transform','translate('+x+','+y+')');}
+  function atNode(id){var n=N[id];if(n.kind==='dot')return [n.x,n.y-(n.r||8)];return [n.x+n.w/2,n.y];}
+  function travel(list,anim,done){
+    var token=++busy;
+    function hop(i){
+      if(token!==busy)return;
+      if(i>=list.length){if(done)done();return;}
+      var g=list[i],p=P(g.e),L=p.getTotalLength(),a=g.rev?L:0,z=g.rev?0:L;
+      if(!anim||RM){var pt=p.getPointAtLength(z);place(pt.x,pt.y);hop(i+1);return;}
+      var t0=null,dur=Math.max(500,Math.min(1100,L*5));
+      (function f(ts){if(token!==busy)return;if(t0===null)t0=ts;var k=Math.min(1,(ts-t0)/dur),e2=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+        var pt=p.getPointAtLength(a+(z-a)*e2);place(pt.x,pt.y);if(k<1)requestAnimationFrame(f);else hop(i+1);})(performance.now());
+    }
+    hop(0);
+  }
+  function goList(s){return (s.go||[]).map(function(g){return typeof g==='string'?{e:g}:g;});}
+  function apply(i,anim){
+    labels();
+    var last=i===u.steps.length-1,first=false;if(last&&!explore){explore=true;first=true;}
+    var show={},set={},spin={},fld={},bar={},hot={},revOf={};
+    for(var j=0;j<=i;j++){var s=u.steps[j];(s.show||[]).forEach(function(x){show[x]=1;});
+      Object.keys(s.set||{}).forEach(function(x){set[x]=s.set[x];});(s.spin||[]).forEach(function(x){spin[x]=1;});
+      (s.fields||[]).forEach(function(x){fld[x]=1;});Object.keys(s.bars||{}).forEach(function(x){bar[x]=s.bars[x];});}
+    var st=u.steps[i];(st.hot||[]).forEach(function(x){hot[x]=1;});goList(st).forEach(function(g){revOf[g.e]=!!g.rev;});
+    function vis(id){var n=N[id];return !(n.hidden&&!show[id]);}
+    u.nodes.forEach(function(n){var g=G_(n.id);
+      g.setAttribute('class','n k-'+(n.kind||'box')+(vis(n.id)?'':' hid')+(set[n.id]?' s-'+set[n.id]:'')+(hot[n.id]?' hot':'')+(fld[n.id]?' fon':'')+(explore&&n.info?' clk':'')+(g.classList.contains('sel')?' sel':''));
+      if(explore&&n.info){g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label',String(n.label).replace(/\n/g,' '));}
+      var f=g.querySelector('.fil');if(f)f.style.transform='scaleX('+(bar[n.id]||0)+')';});
+    u.edges.forEach(function(e){var p=P(e.id),on=vis(e.from)&&vis(e.to);
+      p.setAttribute('class','e'+(on?'':' off')+(spin[e.id]?' spun':''));
+      var lb=svg.querySelector('.elab[data-id="'+e.id+'"]');if(lb)lb.setAttribute('class','elab'+(on?'':' off')+(spin[e.id]?' spun':''));
+      if(anim&&!RM&&spin[e.id]&&!spunPrev[e.id]){var L=p.getTotalLength();p.style.transition='none';p.style.strokeDasharray=L+' '+L;p.style.strokeDashoffset=revOf[e.id]?-L:L;
+        p.getBoundingClientRect();p.style.transition='stroke-dashoffset .9s ease';p.style.strokeDashoffset='0';
+        setTimeout(function(){p.style.transition='';p.style.strokeDasharray='';p.style.strokeDashoffset='';},950);}});
+    spunPrev=spin;
+    cap.innerHTML='<span class="vzn">Step '+(i+1)+' of '+u.steps.length+'</span>'+fmt(st.cap);
+    vd.setAttribute('class','vd');
+    var gl=goList(st);
+    function stand(){var a=atNode(st.at);if(anim&&!RM&&(i>0||gl.length)){vd.style.transition='transform .6s ease';}place(a[0],a[1]);setTimeout(function(){vd.style.transition='';},650);}
+    if(gl.length)travel(gl,anim,st.at?stand:null);
+    else if(st.at){busy++;stand();}
+    bk.disabled=i===0;
+    fw.textContent=last?'↺ Replay':'Next →';
+    if(first){det.style.display='';det.innerHTML=fmt(u.explore||'Now explore: tap any box to read more about it.');
+      if(!u._done){unitDone(u,ok,true);setTimeout(function(){buddy('wow','You followed the whole thread!',2600);},anim&&!RM?1200:0);}}
+  }
+  function go(i,anim){cur=i;apply(i,anim);}
+  fw.onclick=function(){if(cur>=u.steps.length-1)go(0,true);else go(cur+1,true);};
+  bk.onclick=function(){if(cur>0)go(cur-1,false);};
+  function pickNode(t){var g=t.closest&&t.closest('.n');if(!g||!explore)return;var n=N[g.dataset.id];if(!n||!n.info)return;
+    svg.querySelectorAll('.n.sel').forEach(function(x){x.classList.remove('sel');});g.classList.add('sel');
+    det.innerHTML='<b>'+esc(String(n.label).replace(/\n/g,' '))+':</b> '+fmt(n.info);}
+  svg.addEventListener('click',function(e){pickNode(e.target);});
+  svg.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){if(e.target.closest&&e.target.closest('.n')){e.preventDefault();pickNode(e.target);}}});
+  u.options.forEach(function(t,i){
+    var bt=el('button','opt',plain(t));bt.type='button';
+    bt.onclick=function(){if(answered)return;answered=true;
+      o.querySelectorAll('.opt').forEach(function(x){x.disabled=true;});
+      ok=i===u.answer;bt.classList.add(ok?'right':'wrong');if(!ok)o.children[u.answer].classList.add('missed');
+      verdict(b,ok?'ok':'no',ok?pick(praise):pick(miss)+' The answer is: '+plain(u.options[u.answer]),(u.why||'')+'<br><b>Now watch it unfold, one step at a time.</b>');
+      b.appendChild(wrap);wrap.style.display='';go(0,true);
+      setTimeout(function(){wrap.scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'});},350);};
+    o.appendChild(bt);});
+};
+
+/* ---------- build page ---------- */
+var main=document.getElementById('units');
+D.units.forEach(function(u,i){
+  var c=el('section','unit');c.id='u'+(i+1);c.dataset.t=u.type;
+  c.appendChild(el('span','tag t-'+(u.color||'teal'),esc(u.tag||'')));
+  if(u.title)c.appendChild(el('h2',null,fmt(u.title)));
+  if(u.body)c.appendChild(el('div',null,fmt(u.body)));
+  if(u.case)c.appendChild(el('div','case','<b>'+esc(u.caseLabel||'Molenaar Bouw')+':</b> '+fmt(u.case)));
+  if(u.table){var tb='<div style="overflow-x:auto"><table class="t"><thead><tr>'+u.table.head.map(function(h){return '<th>'+esc(h)+'</th>';}).join('')+'</tr></thead><tbody>'+u.table.rows.map(function(r){return '<tr>'+r.map(function(x){return '<td>'+fmt(x)+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table></div>';c.appendChild(el('div',null,tb));}
+  if(u.prompt)c.appendChild(el('p',null,'<b>'+fmt(u.prompt)+'</b>'));
+  if(R[u.type])R[u.type](u,c);
+  if(u.note)c.appendChild(el('div','note',fmt(u.note)));
+  if(u.type!=='text'){units.push(u);state.total++;}
+  main.appendChild(c);
+});
+paint();
+if(D.units.length){setTimeout(function(){buddy('happy',D.assessment?'Take your time. One try per question!':'Hi! Predict first, then check. Wrong answers teach too.',3200);},900);}
+var sn=streak();var sf=document.getElementById('hdrFire');if(sf)sf.textContent=sn;
+
+/* ---------- glossary pop & dialog ---------- */
+var pop=null;
+function closePop(){if(pop){pop.remove();pop=null;}}
+document.addEventListener('click',function(e){
+  var t=e.target.closest('.term');
+  if(!t){if(pop&&!e.target.closest('.pop'))closePop();return;}
+  e.preventDefault();e.stopPropagation();closePop();
+  var g=G[t.dataset.term];pop=el('div','pop','<b>'+esc(g.full||t.dataset.term)+'</b>'+fmt(g.def)+(g.deeper?'<span class="deeper">Deeper: '+esc(g.deeper)+'</span>':''));
+  document.body.appendChild(pop);var r=t.getBoundingClientRect();
+  var x=Math.min(window.innerWidth-pop.offsetWidth-10,Math.max(10,r.left));var y=r.bottom+8;
+  if(y+pop.offsetHeight>window.innerHeight-10)y=r.top-pop.offsetHeight-8;
+  pop.style.left=x+'px';pop.style.top=Math.max(10,y)+'px';
+},true);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closePop();});
+window.addEventListener('scroll',closePop,{passive:true});
+var dlg=document.getElementById('gl');
+if(dlg){
+  var keys=Object.keys(G).sort(function(a,b){return a.toLowerCase()<b.toLowerCase()?-1:1;});
+  var dl=dlg.querySelector('dl');
+  dl.innerHTML=keys.map(function(k){var g=G[k];return '<div data-k="'+esc((k+' '+(g.full||'')+' '+g.def).toLowerCase())+'"><dt>'+esc(k)+(g.full&&g.full!==k?' · '+esc(g.full):'')+'</dt><dd>'+g.def.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g,function(m,t,l){return l||t;})+(g.deeper?' <i>(Deeper: '+esc(g.deeper)+')</i>':'')+'</dd></div>';}).join('');
+  document.getElementById('glBtn').onclick=function(){dlg.showModal();dlg.querySelector('input').focus();};
+  dlg.querySelector('.x').onclick=function(){dlg.close();};
+  dlg.querySelector('input').oninput=function(){var v=this.value.toLowerCase();dl.querySelectorAll('div').forEach(function(d){d.style.display=d.dataset.k.indexOf(v)>=0?'':'none';});};
+}
+
+/* ---------- finish ---------- */
+function finish(){
+  var f=document.getElementById('finish');if(!f)return;
+  var acc=state.tries?Math.round(100*state.correct/state.tries):100;
+  f.querySelector('#fX').textContent='+'+state.xp;f.querySelector('#fA').textContent=acc+'%';f.querySelector('#fF').textContent=sn;
+  f.classList.add('show');buddy('wow','Lesson complete! Great threading.',3500);
+  if(D.assessment){
+    var cb=document.getElementById('certBox');var passed=acc>=70;
+    f.querySelector('h2').textContent=passed?'You passed! ('+acc+'%)':'Score: '+acc+'%. You need 70% to pass';
+    if(passed){var dn0=lsGet('done',{});dn0[D.id]=1;lsSet('done',dn0);lsSet('assess',{score:acc,date:new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})});}
+    if(cb){cb.style.display='block';cb.querySelector('.pass').style.display=passed?'block':'none';cb.querySelector('.fail').style.display=passed?'none':'block';}
+    setTimeout(function(){f.scrollIntoView({behavior:'smooth',block:'center'});},300);if(passed)confetti();return;
+  }
+  var dn=lsGet('done',{});dn[D.id]=1;lsSet('done',dn);
+  setTimeout(function(){f.scrollIntoView({behavior:'smooth',block:'center'});},300);confetti();
+}
+function confetti(){
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var c=el('canvas','conf');document.body.appendChild(c);var x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+  var cols=['#1cb0a0','#1c8fe0','#ffc23d','#ff5a5f','#9b6bff','#4cc417'];
+  var P=[];for(var i=0;i<140;i++)P.push({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,v:2+Math.random()*4,s:4+Math.random()*6,r:Math.random()*6,c:cols[i%6],w:Math.random()*2-1});
+  var t=0;(function f(){x.clearRect(0,0,c.width,c.height);P.forEach(function(p){p.y+=p.v;p.x+=p.w;p.r+=.1;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);x.restore();});
+    if(++t<200)requestAnimationFrame(f);else c.remove();})();
+}
+window.RDS={finish:finish};
+var cbx=document.getElementById('certBox');
+if(cbx){
+  var nm=cbx.querySelector('#certName');try{nm.value=localStorage.getItem(KEY+'name')||'';}catch(e){}
+  cbx.querySelector('#certMake').onclick=function(){
+    var n=nm.value.trim();if(!n){nm.focus();return;}try{localStorage.setItem(KEY+'name',n);}catch(e){}
+    var a=lsGet('assess',{score:'',date:''});var c=cbx.querySelector('.cert');
+    c.querySelector('.cn').textContent=n;c.querySelector('.cd').textContent=a.date||new Date().toLocaleDateString('en-GB');c.querySelector('.cs').textContent=a.score?(', with a score of '+a.score+'%'):'';
+    c.style.display='block';cbx.querySelector('#certPrint').style.display='inline-block';c.scrollIntoView({behavior:'smooth',block:'center'});};
+  cbx.querySelector('#certPrint').onclick=function(){document.body.classList.add('printcert');try{window.print();}catch(e){}setTimeout(function(){document.body.classList.remove('printcert');},500);};
+  cbx.querySelector('#retake').onclick=function(){location.reload();};
+}
+})();
+</script><script>document.getElementById('mIntro').outerHTML=RDSmascot('happy','mascot');document.getElementById('mFin').outerHTML=RDSmascot('wow','mascot');var mc=document.getElementById('mCert');if(mc)mc.outerHTML=RDSmascot('happy','mascot');</script></body></html>
